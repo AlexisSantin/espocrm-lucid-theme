@@ -188,7 +188,6 @@
 
     /* Modals */
     --modal-backdrop-bg: rgba(20, 22, 31, 0.32);
-    --modal-backdrop-filter: blur(3px);
     --modal-header-bg: var(--lucid-surface);
     --modal-footer-bg: var(--lucid-surface);
     --modal-content-bg: var(--lucid-surface);

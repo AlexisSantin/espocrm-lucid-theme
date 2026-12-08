@@ -129,10 +129,6 @@
     border-bottom-right-radius: var(--panel-border-radius);
 }
 
-.modal-backdrop.in {
-    backdrop-filter: blur(3px);
-}
-
 /* Search field of a menu: a regular field, inset from the menu's rounded edges */
 .dropdown-menu .quick-search-list-item {
     padding: var(--2px) var(--4px) var(--4px);
