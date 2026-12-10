@@ -72,10 +72,13 @@ All data in the screenshots is fictitious.
 - **Side-by-side record view** (Split layout). The **About** card on the left holds the layout panels as a
   compact property list (tab breaks become tabs, styled like those of the main column), followed by a **Record info** card
   (assigned user, teams, dates, followers) and the side panels (Activities, History, Tasks…). The
-  right column starts with the **Stream** tab — quick actions (Note, Email, Call, Meeting, Task)
-  above the stream as a timeline — then one tab per bottom panel, with its count. Which panels show
-  where is left to the layouts set in the Entity Manager: side panels on the left, bottom panels on
-  the right, exactly as configured.
+  right column starts with the **Stream** tab — quick actions above the stream as a timeline — then
+  one tab per bottom panel, with its count. Which panels show where is left to the layouts set in
+  the Entity Manager: side panels on the left, bottom panels on the right, exactly as configured.
+- **Quick actions** to record what happened: a note, an e-mail to send or to archive, a call or a
+  meeting that took place (logged as held, like History's "Log Call"), and a task. They use the
+  History panel, else Activities, so they stay when the Activities panel is hidden; for a record
+  type without a stream, they head every tab of the right column.
 - **Band** at the top of each record: name, assigned users and teams, record actions and, for
   entities with an active pipeline, the stage path (click a stage to move the record if you may
   edit it). On narrow screens the path folds into the current stage and a progress bar; tap it to

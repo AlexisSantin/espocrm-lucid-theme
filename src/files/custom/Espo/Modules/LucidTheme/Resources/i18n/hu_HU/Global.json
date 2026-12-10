@@ -20,6 +20,7 @@
         "lucidDefault": "alapértelmezett",
         "lucidLayout": "Elrendezés",
         "lucidLayoutSplit": "Osztott",
-        "lucidLayoutClassic": "Klasszikus"
+        "lucidLayoutClassic": "Klasszikus",
+        "lucidArchive": "Archiválás"
     }
 }

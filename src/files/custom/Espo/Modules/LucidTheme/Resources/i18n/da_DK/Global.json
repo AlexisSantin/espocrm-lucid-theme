@@ -20,6 +20,7 @@
         "lucidDefault": "standard",
         "lucidLayout": "Layout",
         "lucidLayoutSplit": "Delt",
-        "lucidLayoutClassic": "Klassisk"
+        "lucidLayoutClassic": "Klassisk",
+        "lucidArchive": "Arkivér"
     }
 }

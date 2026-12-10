@@ -195,7 +195,7 @@ export default function lucidDetailBottom(Base) {
 
             this.lucidFitTabBar(tabs, bar);
 
-            const composer = this.lucidBuildComposer();
+            const composer = this.lucidBuildComposer(tabs);
 
             if (composer) {
                 root.querySelector(':scope > .lucid-tabbar').after(composer);
@@ -404,16 +404,25 @@ export default function lucidDetailBottom(Base) {
         }
 
         /**
-         * Quick actions: each button triggers the native action of the matching panel,
-         * which only exists if the user is allowed to create.
+         * Quick actions, to record what happened with the record: a note, an e-mail sent or
+         * archived, a call or a meeting held (logged as EspoCRM's History panel does), and a task.
+         * Each button runs the native action of a panel of the record: History first, else
+         * Activities, so they stay when the Activities panel is not shown. A panel only offers an
+         * action the user is allowed to do.
+         *
+         * They head the Activity tab; for a record type without a stream, there is no such tab and
+         * they head every tab.
          *
          * @private
+         * @param {{id: string}[]} tabs
          * @return {HTMLElement|null}
          */
-        lucidBuildComposer() {
-            if (this.lucidTab !== ACTIVITY_TAB) {
+        lucidBuildComposer(tabs) {
+            if (tabs.some(tab => tab.id === ACTIVITY_TAB) && this.lucidTab !== ACTIVITY_TAB) {
                 return null;
             }
+
+            const label = (name, scope) => this.translate(name, 'labels', scope);
 
             const items = [
                 {
@@ -425,24 +434,35 @@ export default function lucidDetailBottom(Base) {
                 {
                     kind: 'email',
                     label: this.translate('Email', 'scopeNames'),
+                    title: label('Compose Email', 'Global'),
                     icon: 'fas fa-envelope',
-                    run: this.lucidFindAction('activities', 'composeEmail'),
+                    run: this.lucidPanelAction(['activities', 'history'], 'actionComposeEmail', 'Email'),
+                },
+                {
+                    kind: 'archive',
+                    label: label('lucidArchive', 'Global'),
+                    title: label('Archive Email', 'Email'),
+                    icon: 'fas fa-box-archive',
+                    run: this.lucidPanelAction(['history'], 'actionArchiveEmail', 'Email'),
                 },
                 {
                     kind: 'call',
                     label: this.translate('Call', 'scopeNames'),
+                    title: label('Log Call', 'Global'),
                     icon: 'fas fa-phone',
-                    run: this.lucidFindActivityAction('Call'),
+                    run: this.lucidLogAction('Call'),
                 },
                 {
                     kind: 'meeting',
                     label: this.translate('Meeting', 'scopeNames'),
+                    title: label('Log Meeting', 'Global'),
                     icon: 'fas fa-calendar-check',
-                    run: this.lucidFindActivityAction('Meeting'),
+                    run: this.lucidLogAction('Meeting'),
                 },
                 {
                     kind: 'task',
                     label: this.translate('Task', 'scopeNames'),
+                    title: label('Create Task', 'Task'),
                     icon: 'fas fa-check-square',
                     run: this.lucidFindAction('tasks', 'createTask') || this.lucidFindAction('tasks', 'createRelated'),
                 },
@@ -453,7 +473,7 @@ export default function lucidDetailBottom(Base) {
             }
 
             const composer = el('div', 'lucid-composer');
-            const label = this.translate('Create', 'labels', 'Global');
+            const groupLabel = this.translate('Create', 'labels', 'Global');
             const hasPost = !!this.element
                 .querySelector('.panel[data-name="stream"]:not(.hidden) .post-container:not(.hidden)');
 
@@ -461,13 +481,18 @@ export default function lucidDetailBottom(Base) {
             composer.classList.toggle('lucid-composer-solo', !hasPost);
 
             composer.setAttribute('role', 'group');
-            composer.setAttribute('aria-label', label);
+            composer.setAttribute('aria-label', groupLabel);
 
             items.forEach(item => {
                 const button = el('button', 'lucid-composer-button');
 
                 button.type = 'button';
                 button.dataset.kind = item.kind;
+
+                if (item.title && item.title !== item.label) {
+                    button.title = item.title;
+                }
+
                 button.append(el('span', item.icon + ' lucid-composer-icon'), el('span', '', item.label));
                 button.addEventListener('click', () => item.run());
 
@@ -475,6 +500,112 @@ export default function lucidDetailBottom(Base) {
             });
 
             return composer;
+        }
+
+        /**
+         * A panel view of the record, bottom or side, wherever the layout puts it.
+         *
+         * @private
+         * @param {string} name
+         * @return {import('view').default|null}
+         */
+        lucidPanelView(name) {
+            const record = this.options.recordViewObject || this.getParentView();
+            const side = record && typeof record.getView === 'function' ? record.getView('side') : null;
+
+            const view = this.getPanelView(name) ||
+                (side && typeof side.getPanelView === 'function' ? side.getPanelView(name) : null);
+
+            return view && !(typeof view.isRemoved === 'function' && view.isRemoved()) ? view : null;
+        }
+
+        /**
+         * The native action of the first of these panels that the record shows. The panel is
+         * looked up again at click time: panels are re-created independently.
+         *
+         * @private
+         * @param {string[]} panels
+         * @param {string} method
+         * @param {string} aclScope
+         * @return {function(): void|null}
+         */
+        lucidPanelAction(panels, method, aclScope) {
+            if (!this.getAcl().checkScope(aclScope, 'create')) {
+                return null;
+            }
+
+            const find = () => panels.map(name => this.lucidPanelView(name))
+                .find(view => view && typeof view[method] === 'function') || null;
+
+            if (!find()) {
+                return null;
+            }
+
+            return () => {
+                const view = find();
+
+                if (view) {
+                    view[method]({});
+                }
+            };
+        }
+
+        /**
+         * Logs a call or a meeting that took place, with the first history status (Held), as the
+         * History panel's "Log Call". Uses the History panel, else the Activities panel, whose
+         * entries are the ones the user may create for this record.
+         *
+         * @private
+         * @param {string} entityType
+         * @return {function(): void|null}
+         */
+        lucidLogAction(entityType) {
+            const findEntry = view => (view && Array.isArray(view.actionList) ? view.actionList : [])
+                .find(item => {
+                    const data = item && item.action === 'createActivity' ? item.data || {} : null;
+
+                    if (!data) {
+                        return false;
+                    }
+
+                    return data.scope ?
+                        data.scope === entityType :
+                        !!data.link && this.model.getLinkParam(data.link, 'entity') === entityType;
+                });
+
+            const find = () => {
+                for (const name of ['history', 'activities']) {
+                    const view = this.lucidPanelView(name);
+                    const entry = findEntry(view);
+
+                    if (entry && typeof view.actionCreateActivity === 'function') {
+                        return {view, entry};
+                    }
+                }
+
+                return null;
+            };
+
+            if (!find()) {
+                return null;
+            }
+
+            return () => {
+                const found = find();
+
+                if (!found) {
+                    return;
+                }
+
+                const status = (this.getMetadata().get(['scopes', entityType, 'historyStatusList']) || [])[0];
+                const data = Espo.Utils.cloneDeep(found.entry.data);
+
+                if (status) {
+                    data.status = status;
+                }
+
+                found.view.actionCreateActivity(data);
+            };
         }
 
         /**
@@ -495,33 +626,6 @@ export default function lucidDetailBottom(Base) {
          */
         lucidRecordRoot() {
             return this.element.closest('.lucid-record') || this.element;
-        }
-
-        /**
-         * @private
-         * @param {string} entityType
-         * @return {function(): void|null}
-         */
-        lucidFindActivityAction(entityType) {
-            const base = '.panel[data-name="activities"] [data-action="createActivity"]';
-
-            const target = [...this.lucidRecordRoot().querySelectorAll(base)].find(item => {
-                if (item.dataset.scope) {
-                    return item.dataset.scope === entityType;
-                }
-
-                return item.dataset.link && this.model.getLinkParam(item.dataset.link, 'entity') === entityType;
-            });
-
-            if (!target) {
-                return null;
-            }
-
-            const selector = target.dataset.scope ?
-                `${base}[data-scope="${target.dataset.scope}"]` :
-                `${base}[data-link="${target.dataset.link}"]`;
-
-            return this.lucidLazy(selector, 'click');
         }
 
         /**

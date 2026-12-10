@@ -20,6 +20,7 @@
         "lucidDefault": "par défaut",
         "lucidLayout": "Disposition",
         "lucidLayoutSplit": "Côte à côte",
-        "lucidLayoutClassic": "Classique"
+        "lucidLayoutClassic": "Classique",
+        "lucidArchive": "Archiver"
     }
 }

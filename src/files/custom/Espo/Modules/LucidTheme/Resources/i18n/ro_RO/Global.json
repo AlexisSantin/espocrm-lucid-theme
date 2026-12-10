@@ -20,6 +20,7 @@
         "lucidDefault": "implicit",
         "lucidLayout": "Aspect pagină",
         "lucidLayoutSplit": "Împărțit",
-        "lucidLayoutClassic": "Clasic"
+        "lucidLayoutClassic": "Clasic",
+        "lucidArchive": "Arhivează"
     }
 }

@@ -20,6 +20,7 @@
         "lucidDefault": "по умолчанию",
         "lucidLayout": "Макет",
         "lucidLayoutSplit": "Разделённый",
-        "lucidLayoutClassic": "Классический"
+        "lucidLayoutClassic": "Классический",
+        "lucidArchive": "Архивировать"
     }
 }
