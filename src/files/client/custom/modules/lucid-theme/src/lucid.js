@@ -19,6 +19,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  ************************************************************************/
 
+import {LAYOUT, getValue} from 'lucid-theme:helpers/options';
+
 /**
  * Shared settings of the Lucid record view.
  */
@@ -56,22 +58,16 @@ export function getStyle(view) {
 }
 
 /**
- * The record view layout: the user's choice (`lucidLayout` preference), else the administrator's
- * default (`lucidLayout` setting), else Split.
+ * The record view layout: the user's choice (`lucidLayout` preference) when the administrator lets
+ * users choose, else the administrator's (`lucidLayout` setting), else Split.
  *
  * @param {import('view').default} view
  * @return {'split'|'classic'}
  */
 export function getLayout(view) {
-    const chosen = view.getPreferences().get('lucidLayout');
+    const layout = getValue(view.getConfig(), view.getPreferences(), LAYOUT);
 
-    if (LAYOUTS.includes(chosen)) {
-        return chosen;
-    }
-
-    const byDefault = view.getConfig().get('lucidLayout');
-
-    return LAYOUTS.includes(byDefault) ? byDefault : LAYOUTS[0];
+    return LAYOUTS.includes(layout) ? layout : LAYOUTS[0];
 }
 
 /**

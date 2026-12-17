@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Výchozí rozvržení Lucid"
+        "lucidColorScheme": "Režim",
+        "lucidColorSchemeUserEditable": "Uživatelé to mohou změnit",
+        "lucidLayout": "Rozvržení",
+        "lucidLayoutUserEditable": "Uživatelé to mohou změnit",
+        "lucidDensity": "Hustota",
+        "lucidDensityUserEditable": "Uživatelé to mohou změnit"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Světlý",
+            "dark": "Tmavý",
+            "system": "Podle systému"
+        },
         "lucidLayout": {
             "split": "Rozdělené",
             "classic": "Klasické"
+        },
+        "lucidDensity": {
+            "comfortable": "Pohodlná",
+            "compact": "Kompaktní"
         }
     },
     "tooltips": {
-        "lucidLayout": "Platí pro uživatele, kteří si sami nevybrali v nabídce Vzhled na horní liště."
+        "lucidColorScheme": "Platí pro uživatele, kteří si sami nevybrali v nabídce Vzhled na horní liště.",
+        "lucidColorSchemeUserEditable": "Zobrazí tuto volbu v nabídce Vzhled a v předvolbách každého uživatele. Pokud není zaškrtnuto, vaše hodnota platí pro všechny.",
+        "lucidLayout": "Platí pro uživatele, kteří si sami nevybrali v nabídce Vzhled na horní liště.",
+        "lucidLayoutUserEditable": "Zobrazí tuto volbu v nabídce Vzhled a v předvolbách každého uživatele. Pokud není zaškrtnuto, vaše hodnota platí pro všechny.",
+        "lucidDensity": "Platí pro uživatele, kteří si sami nevybrali v nabídce Vzhled na horní liště.",
+        "lucidDensityUserEditable": "Zobrazí tuto volbu v nabídce Vzhled a v předvolbách každého uživatele. Pokud není zaškrtnuto, vaše hodnota platí pro všechny."
     }
 }

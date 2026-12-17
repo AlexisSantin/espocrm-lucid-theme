@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Tryb",
+        "lucidLayout": "Układ",
+        "lucidDensity": "Gęstość"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Jasny",
+            "dark": "Ciemny",
+            "system": "Systemowy"
+        },
+        "lucidLayout": {
+            "split": "Podzielony",
+            "classic": "Klasyczny"
+        },
+        "lucidDensity": {
+            "comfortable": "Wygodna",
+            "compact": "Kompaktowa"
+        }
+    }
+}

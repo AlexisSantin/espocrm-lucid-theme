@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Modo",
+        "lucidLayout": "Layout",
+        "lucidDensity": "Densidade"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Claro",
+            "dark": "Escuro",
+            "system": "Sistema"
+        },
+        "lucidLayout": {
+            "split": "Dividido",
+            "classic": "Clássico"
+        },
+        "lucidDensity": {
+            "comfortable": "Confortável",
+            "compact": "Compacta"
+        }
+    }
+}

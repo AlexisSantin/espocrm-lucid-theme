@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Numatytasis Lucid išdėstymas"
+        "lucidColorScheme": "Režimas",
+        "lucidColorSchemeUserEditable": "Naudotojai gali pakeisti",
+        "lucidLayout": "Išdėstymas",
+        "lucidLayoutUserEditable": "Naudotojai gali pakeisti",
+        "lucidDensity": "Tankis",
+        "lucidDensityUserEditable": "Naudotojai gali pakeisti"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Šviesi",
+            "dark": "Tamsi",
+            "system": "Pagal sistemą"
+        },
         "lucidLayout": {
             "split": "Padalytas",
             "classic": "Klasikinis"
+        },
+        "lucidDensity": {
+            "comfortable": "Patogus",
+            "compact": "Kompaktiškas"
         }
     },
     "tooltips": {
-        "lucidLayout": "Taikoma naudotojams, kurie patys nepasirinko viršutinės juostos meniu „Išvaizda“."
+        "lucidColorScheme": "Taikoma naudotojams, kurie patys nepasirinko viršutinės juostos meniu „Išvaizda“.",
+        "lucidColorSchemeUserEditable": "Rodo šį pasirinkimą meniu „Išvaizda“ ir kiekvieno naudotojo nuostatose. Jei nepažymėta, jūsų reikšmė taikoma visiems.",
+        "lucidLayout": "Taikoma naudotojams, kurie patys nepasirinko viršutinės juostos meniu „Išvaizda“.",
+        "lucidLayoutUserEditable": "Rodo šį pasirinkimą meniu „Išvaizda“ ir kiekvieno naudotojo nuostatose. Jei nepažymėta, jūsų reikšmė taikoma visiems.",
+        "lucidDensity": "Taikoma naudotojams, kurie patys nepasirinko viršutinės juostos meniu „Išvaizda“.",
+        "lucidDensityUserEditable": "Rodo šį pasirinkimą meniu „Išvaizda“ ir kiekvieno naudotojo nuostatose. Jei nepažymėta, jūsų reikšmė taikoma visiems."
     }
 }

@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Standaardindeling van Lucid"
+        "lucidColorScheme": "Modus",
+        "lucidColorSchemeUserEditable": "Gebruikers kunnen dit wijzigen",
+        "lucidLayout": "Indeling",
+        "lucidLayoutUserEditable": "Gebruikers kunnen dit wijzigen",
+        "lucidDensity": "Dichtheid",
+        "lucidDensityUserEditable": "Gebruikers kunnen dit wijzigen"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Licht",
+            "dark": "Donker",
+            "system": "Systeem"
+        },
         "lucidLayout": {
             "split": "Gesplitst",
             "classic": "Klassiek"
+        },
+        "lucidDensity": {
+            "comfortable": "Ruim",
+            "compact": "Compact"
         }
     },
     "tooltips": {
-        "lucidLayout": "Geldt voor gebruikers die zelf geen keuze hebben gemaakt in het menu Weergave van de bovenbalk."
+        "lucidColorScheme": "Geldt voor gebruikers die zelf geen keuze hebben gemaakt in het menu Weergave van de bovenbalk.",
+        "lucidColorSchemeUserEditable": "Toont deze keuze in het menu Weergave en in de Voorkeuren van elke gebruiker. Niet aangevinkt geldt uw waarde voor iedereen.",
+        "lucidLayout": "Geldt voor gebruikers die zelf geen keuze hebben gemaakt in het menu Weergave van de bovenbalk.",
+        "lucidLayoutUserEditable": "Toont deze keuze in het menu Weergave en in de Voorkeuren van elke gebruiker. Niet aangevinkt geldt uw waarde voor iedereen.",
+        "lucidDensity": "Geldt voor gebruikers die zelf geen keuze hebben gemaakt in het menu Weergave van de bovenbalk.",
+        "lucidDensityUserEditable": "Toont deze keuze in het menu Weergave en in de Voorkeuren van elke gebruiker. Niet aangevinkt geldt uw waarde voor iedereen."
     }
 }

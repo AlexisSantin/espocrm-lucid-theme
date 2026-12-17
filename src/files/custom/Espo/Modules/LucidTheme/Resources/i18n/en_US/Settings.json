@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Default Lucid layout"
+        "lucidColorScheme": "Mode",
+        "lucidColorSchemeUserEditable": "Users can change it",
+        "lucidLayout": "Layout",
+        "lucidLayoutUserEditable": "Users can change it",
+        "lucidDensity": "Density",
+        "lucidDensityUserEditable": "Users can change it"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Light",
+            "dark": "Dark",
+            "system": "System"
+        },
         "lucidLayout": {
             "split": "Split",
             "classic": "Classic"
+        },
+        "lucidDensity": {
+            "comfortable": "Comfortable",
+            "compact": "Compact"
         }
     },
     "tooltips": {
-        "lucidLayout": "Applies to the users who have not made their own choice in the Appearance menu of the top bar."
+        "lucidColorScheme": "Applies to the users who have not made their own choice in the Appearance menu of the top bar.",
+        "lucidColorSchemeUserEditable": "Shows this choice in the Appearance menu and in each user's Preferences. When unticked, your value applies to everyone.",
+        "lucidLayout": "Applies to the users who have not made their own choice in the Appearance menu of the top bar.",
+        "lucidLayoutUserEditable": "Shows this choice in the Appearance menu and in each user's Preferences. When unticked, your value applies to everyone.",
+        "lucidDensity": "Applies to the users who have not made their own choice in the Appearance menu of the top bar.",
+        "lucidDensityUserEditable": "Shows this choice in the Appearance menu and in each user's Preferences. When unticked, your value applies to everyone."
     }
 }

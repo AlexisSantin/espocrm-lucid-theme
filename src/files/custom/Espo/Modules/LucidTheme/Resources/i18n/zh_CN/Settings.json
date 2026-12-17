@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Lucid 默认布局"
+        "lucidColorScheme": "模式",
+        "lucidColorSchemeUserEditable": "用户可更改",
+        "lucidLayout": "布局",
+        "lucidLayoutUserEditable": "用户可更改",
+        "lucidDensity": "密度",
+        "lucidDensityUserEditable": "用户可更改"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "浅色",
+            "dark": "深色",
+            "system": "跟随系统"
+        },
         "lucidLayout": {
             "split": "分栏",
             "classic": "经典"
+        },
+        "lucidDensity": {
+            "comfortable": "宽松",
+            "compact": "紧凑"
         }
     },
     "tooltips": {
-        "lucidLayout": "适用于尚未在顶部栏“外观”菜单中自行选择的用户。"
+        "lucidColorScheme": "适用于尚未在顶部栏“外观”菜单中自行选择的用户。",
+        "lucidColorSchemeUserEditable": "在“外观”菜单和每位用户的偏好设置中显示此选项。取消勾选时，您的值适用于所有人。",
+        "lucidLayout": "适用于尚未在顶部栏“外观”菜单中自行选择的用户。",
+        "lucidLayoutUserEditable": "在“外观”菜单和每位用户的偏好设置中显示此选项。取消勾选时，您的值适用于所有人。",
+        "lucidDensity": "适用于尚未在顶部栏“外观”菜单中自行选择的用户。",
+        "lucidDensityUserEditable": "在“外观”菜单和每位用户的偏好设置中显示此选项。取消勾选时，您的值适用于所有人。"
     }
 }

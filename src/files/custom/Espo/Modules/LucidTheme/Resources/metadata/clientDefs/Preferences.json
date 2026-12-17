@@ -1,0 +1,8 @@
+{
+    "viewSetupHandlers": {
+        "record/edit": [
+            "__APPEND__",
+            "lucid-theme:handlers/preferences-edit"
+        ]
+    }
+}

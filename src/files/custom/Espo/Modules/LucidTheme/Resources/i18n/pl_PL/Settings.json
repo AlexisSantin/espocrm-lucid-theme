@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Domyślny układ Lucid"
+        "lucidColorScheme": "Tryb",
+        "lucidColorSchemeUserEditable": "Użytkownicy mogą to zmienić",
+        "lucidLayout": "Układ",
+        "lucidLayoutUserEditable": "Użytkownicy mogą to zmienić",
+        "lucidDensity": "Gęstość",
+        "lucidDensityUserEditable": "Użytkownicy mogą to zmienić"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Jasny",
+            "dark": "Ciemny",
+            "system": "Systemowy"
+        },
         "lucidLayout": {
             "split": "Podzielony",
             "classic": "Klasyczny"
+        },
+        "lucidDensity": {
+            "comfortable": "Wygodna",
+            "compact": "Kompaktowa"
         }
     },
     "tooltips": {
-        "lucidLayout": "Dotyczy użytkowników, którzy nie dokonali własnego wyboru w menu Wygląd na górnym pasku."
+        "lucidColorScheme": "Dotyczy użytkowników, którzy nie dokonali własnego wyboru w menu Wygląd na górnym pasku.",
+        "lucidColorSchemeUserEditable": "Pokazuje ten wybór w menu Wygląd i w Preferencjach każdego użytkownika. Po odznaczeniu Twoja wartość dotyczy wszystkich.",
+        "lucidLayout": "Dotyczy użytkowników, którzy nie dokonali własnego wyboru w menu Wygląd na górnym pasku.",
+        "lucidLayoutUserEditable": "Pokazuje ten wybór w menu Wygląd i w Preferencjach każdego użytkownika. Po odznaczeniu Twoja wartość dotyczy wszystkich.",
+        "lucidDensity": "Dotyczy użytkowników, którzy nie dokonali własnego wyboru w menu Wygląd na górnym pasku.",
+        "lucidDensityUserEditable": "Pokazuje ten wybór w menu Wygląd i w Preferencjach każdego użytkownika. Po odznaczeniu Twoja wartość dotyczy wszystkich."
     }
 }

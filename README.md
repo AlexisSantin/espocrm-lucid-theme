@@ -53,8 +53,9 @@ same design and features; only the arrangement of the record view changes.
 | ![Split layout: fields on the left, activity on the right](docs/screenshots/record-lead.png) | ![Classic layout: fields and bottom panels on the left, side panels on the right](docs/screenshots/record-lead-classic.png) |
 | Fields on the left, bottom panels on the right: the activity is visible as soon as the record opens | Fields and bottom panels on the left, side panels on the right, as in stock EspoCRM |
 
-The administrator sets the default layout in **Administration > User Interface**, below the theme;
-each user can still pick the other one.
+The administrator sets the layout of everyone in **Administration > Lucid** (see
+[Administration](#administration)); users can pick the other one unless the administrator decides
+otherwise.
 
 ## Screenshots
 
@@ -106,9 +107,13 @@ All data in the screenshots is fictitious.
   - **Mode:** Light, Dark, or System, which follows the operating system, even when it switches at
     nightfall. Each theme has its dark palette; Lucid's tints its surfaces towards the indigo.
   - **Layout:** Split or Classic (see above). A record on screen is shown again in the new layout.
-    The default layout is set in **Administration > User Interface**, below the theme.
+    The layout of everyone is set in **Administration > Lucid**.
   - **Density:** Comfortable or Compact (13 px text, lower rows and fields: about 30 % more rows
     in a list).
+
+  Mode, layout and density show only when the administrator lets users change them; the
+  administrator's value is marked as the default. Without anything left to choose, the button is
+  not shown.
 
   Mode, layout and density stay available when the administrator imposes the theme. E-mail bodies,
   code editors, charts and the calendar follow the theme and the palette, as with EspoCRM's own
@@ -141,6 +146,20 @@ block with the title in colour, in the About card, the side cards and the main c
 Some remaining issues come from EspoCRM's own markup (icon-only buttons, unlabeled list
 checkboxes) and are outside the scope of a theme.
 
+## Administration
+
+**Administration > Customization > Lucid** holds the mode (Light, Dark or System), the record layout
+(Split or Classic) and the density (Comfortable or Compact) of everyone. Each one has **Users can
+change it**:
+
+- ticked, users choose their own from the Appearance menu of the top bar or in **Preferences** (User
+  Interface, below the theme, while that theme is a Lucid theme). A user who has not chosen follows
+  your value, even after you change it;
+- unticked, your value applies to everyone and the choice leaves the menu and the Preferences.
+
+The theme itself stays in **Administration > User Interface**, like any theme; users choose another
+one unless you tick **Disable user theme selection**. Under another theme these options do nothing.
+
 ## Install
 
 Requires EspoCRM 10.0 or later and PHP 8.3+ (tested on 10.0.3, 10.0.11, 10.1.0 and 10.1.1).
@@ -150,15 +169,20 @@ Requires EspoCRM 10.0 or later and PHP 8.3+ (tested on 10.0.3, 10.0.11, 10.1.0 a
 2. In EspoCRM: **Administration > Extensions > Upload**, choose the ZIP, then **Install**.
 3. Select **Lucid**, **Lucid Monochrome** or **Lucid Brut** in **Administration > User Interface >
    Theme** (default for everyone, also used on the login page) or per user in **Preferences**.
-4. Below the theme, on the same page, choose the default record layout. Each user can then pick
-   another theme, layout, mode or density from the Appearance menu of the top bar.
+4. In **Administration > Lucid**, choose the mode, the record layout and the density of everyone,
+   and which of them users can change. Each user can then pick another theme, and the choices you
+   allow, from the Appearance menu of the top bar or in **Preferences**.
 
 Updates install the same way, over the previous version, and keep everyone's look:
 - up to 0.20, Lucid Classic and Lucid Split were two themes: whoever used Lucid Classic (default
   theme, users, portals) moves to Lucid with the Classic layout, and those who had chosen Lucid
   Split keep the Split layout;
 - in 0.21, Monochrome and Brut were styles chosen in the Appearance menu: the default style becomes
-  the default theme (Lucid Monochrome or Lucid Brut), and each user's style becomes their theme.
+  the default theme (Lucid Monochrome or Lucid Brut), and each user's style becomes their theme;
+- up to 0.24, everyone started in Light and Comfortable: the settings of Administration > Lucid are
+  added with those values, all left to users, and users who had kept Light or Comfortable follow
+  the administrator's value from then on. The default layout set below the theme in
+  Administration > User Interface is now on that page.
 
 ## Development
 
@@ -175,8 +199,8 @@ npm run extension     # build build/lucid-theme-<version>.zip
 - The module is bundled: in production EspoCRM loads `lib/module-lucid-theme.js` through
   `lib/init.js`, listed in `app/client.json` `scriptList`. Developer mode loads the transpiled
   sources instead, so test a release on an instance with developer mode off.
-- The record layout is the `lucidLayout` preference, else the `lucidLayout` setting (the
-  administrator's default), else Split; the handler picks the record template from it (`getLayout`
+- The record layout is the `lucidLayout` preference when users may change it, else the
+  `lucidLayout` setting (the administrator's value), else Split; the handler picks the record template from it (`getLayout`
   in `src/lucid.js`), and the column width is remembered per layout. `src/scripts/AfterInstall.php`
   moves the former `LucidClassic` theme (system, preferences, portals) to `Lucid` with the Classic
   layout, without replacing a layout already chosen, and the 0.21 styles (`lucidStyle` preference
@@ -200,9 +224,12 @@ npm run extension     # build build/lucid-theme-<version>.zip
   value on top of the dark palette. The top bar button stores the theme in EspoCRM's `theme`
   preference (the Lucid themes share their stylesheet, so it applies without reloading) and the
   other choices in the `lucidColorScheme`, `lucidLayout` and `lucidDensity` preferences. The
-  administrator's default layout is the `lucidLayout` setting, which `src/handlers/user-interface.js`
-  (a `record/edit` setup handler of Settings) inserts below the theme in EspoCRM's own layout of
-  Administration > User Interface, instead of replacing that layout.
+  settings of the same names hold the administrator's values, and `lucidColorSchemeUserEditable`,
+  `lucidLayoutUserEditable` and `lucidDensityUserEditable` whether users may change them
+  (`src/helpers/options.js`): a preference is stored only when it differs from the administrator's
+  value, and ignored when users may not change it. `src/handlers/preferences-edit.js` adds the
+  options users may change below the theme in EspoCRM's own layout of the Preferences page, shown
+  while the theme chosen there is a Lucid theme.
   EspoCRM reads `isDark`, the e-mail stylesheets and the chart and calendar colours from theme
   parameters: each theme declares them for the light palette, and the theme manager returns the
   theme's `lucidDark` values instead while the dark palette applies (`src/helpers/appearance.js`).
@@ -219,9 +246,11 @@ src/files/custom/Espo/Modules/LucidTheme/Resources/
     metadata/app/client.json            js/appearance.js, lib/init.js (bundle loader in production)
     metadata/app/clientNavbar.json      top bar button (theme, mode, layout, density)
     metadata/entityDefs/Preferences.json  the lucidColorScheme, lucidLayout and lucidDensity preferences
-    metadata/entityDefs/Settings.json   lucidLayout, the administrator's default layout
+    metadata/entityDefs/Settings.json   the administrator's values and whether users may change them
+    metadata/app/adminPanel.json        Administration > Lucid
+    layouts/Settings/lucid.json         its fields
     metadata/clientDefs/Global.json     view setup handlers
-    metadata/clientDefs/Settings.json   the default layout on Administration > User Interface
+    metadata/clientDefs/Preferences.json  the options on the Preferences page
     i18n/en_US, i18n/fr_FR              the theme's own labels
 src/files/client/custom/modules/lucid-theme/
     css/lucid.css                       entry point (imports the stock light theme, then the layers)
@@ -237,7 +266,9 @@ src/files/client/custom/modules/lucid-theme/
     res/templates/record/detail*.tpl    record view templates
     src/handlers/record-detail.js       applies the record view
     src/handlers/page-a11y.js           document language and zoom
-    src/handlers/user-interface.js      default layout on Administration > User Interface
+    src/helpers/options.js              the administrator's values and the users' choices
+    src/handlers/preferences-edit.js    the options on the Preferences page
+    src/views/admin/settings.js         Administration > Lucid
     src/helpers/record-band.js          band: identity, people, pipeline stage path
     src/helpers/panel-collapse.js       collapsible blocks
     src/helpers/column-resizer.js       width handle for About

@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Standardlayout för Lucid"
+        "lucidColorScheme": "Läge",
+        "lucidColorSchemeUserEditable": "Användarna kan ändra det",
+        "lucidLayout": "Layout",
+        "lucidLayoutUserEditable": "Användarna kan ändra det",
+        "lucidDensity": "Täthet",
+        "lucidDensityUserEditable": "Användarna kan ändra det"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Ljust",
+            "dark": "Mörkt",
+            "system": "System"
+        },
         "lucidLayout": {
             "split": "Delad",
             "classic": "Klassisk"
+        },
+        "lucidDensity": {
+            "comfortable": "Bekväm",
+            "compact": "Kompakt"
         }
     },
     "tooltips": {
-        "lucidLayout": "Gäller användare som inte har gjort ett eget val i menyn Utseende i det övre fältet."
+        "lucidColorScheme": "Gäller användare som inte har gjort ett eget val i menyn Utseende i det övre fältet.",
+        "lucidColorSchemeUserEditable": "Visar det här valet i menyn Utseende och i varje användares inställningar. När det inte är markerat gäller ditt värde för alla.",
+        "lucidLayout": "Gäller användare som inte har gjort ett eget val i menyn Utseende i det övre fältet.",
+        "lucidLayoutUserEditable": "Visar det här valet i menyn Utseende och i varje användares inställningar. När det inte är markerat gäller ditt värde för alla.",
+        "lucidDensity": "Gäller användare som inte har gjort ett eget val i menyn Utseende i det övre fältet.",
+        "lucidDensityUserEditable": "Visar det här valet i menyn Utseende och i varje användares inställningar. När det inte är markerat gäller ditt värde för alla."
     }
 }

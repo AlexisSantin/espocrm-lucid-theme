@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "モード",
+        "lucidLayout": "レイアウト",
+        "lucidDensity": "表示密度"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "ライト",
+            "dark": "ダーク",
+            "system": "システム設定"
+        },
+        "lucidLayout": {
+            "split": "分割",
+            "classic": "クラシック"
+        },
+        "lucidDensity": {
+            "comfortable": "ゆったり",
+            "compact": "コンパクト"
+        }
+    }
+}

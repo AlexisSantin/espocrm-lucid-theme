@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Predvolené rozloženie Lucid"
+        "lucidColorScheme": "Režim",
+        "lucidColorSchemeUserEditable": "Používatelia to môžu zmeniť",
+        "lucidLayout": "Rozloženie",
+        "lucidLayoutUserEditable": "Používatelia to môžu zmeniť",
+        "lucidDensity": "Hustota",
+        "lucidDensityUserEditable": "Používatelia to môžu zmeniť"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Svetlý",
+            "dark": "Tmavý",
+            "system": "Podľa systému"
+        },
         "lucidLayout": {
             "split": "Rozdelené",
             "classic": "Klasické"
+        },
+        "lucidDensity": {
+            "comfortable": "Pohodlná",
+            "compact": "Kompaktná"
         }
     },
     "tooltips": {
-        "lucidLayout": "Platí pre používateľov, ktorí si sami nevybrali v ponuke Vzhľad na hornej lište."
+        "lucidColorScheme": "Platí pre používateľov, ktorí si sami nevybrali v ponuke Vzhľad na hornej lište.",
+        "lucidColorSchemeUserEditable": "Zobrazí túto voľbu v ponuke Vzhľad a v predvoľbách každého používateľa. Ak nie je začiarknuté, vaša hodnota platí pre všetkých.",
+        "lucidLayout": "Platí pre používateľov, ktorí si sami nevybrali v ponuke Vzhľad na hornej lište.",
+        "lucidLayoutUserEditable": "Zobrazí túto voľbu v ponuke Vzhľad a v predvoľbách každého používateľa. Ak nie je začiarknuté, vaša hodnota platí pre všetkých.",
+        "lucidDensity": "Platí pre používateľov, ktorí si sami nevybrali v ponuke Vzhľad na hornej lište.",
+        "lucidDensityUserEditable": "Zobrazí túto voľbu v ponuke Vzhľad a v predvoľbách každého používateľa. Ak nie je začiarknuté, vaša hodnota platí pre všetkých."
     }
 }

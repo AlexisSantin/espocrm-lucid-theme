@@ -22,6 +22,15 @@
 import View from 'view';
 import {getStyle, isLucidTheme, LAYOUTS} from 'lucid-theme:lucid';
 import {applyAppearance, installThemeParams} from 'lucid-theme:helpers/appearance';
+import {
+    DENSITY,
+    LAYOUT,
+    MODE,
+    getDefault,
+    getValue,
+    isUserEditable,
+    toStoredValue,
+} from 'lucid-theme:helpers/options';
 
 /** Order of the Lucid themes in the menu, by style; a theme with another style comes last. */
 const STYLE_ORDER = ['lucid', 'monochrome', 'brut'];
@@ -48,19 +57,14 @@ const OPTIONS = {
     density: DENSITIES,
 };
 
-/** Preference holding each choice. */
-const PREFERENCES = {
-    mode: 'lucidColorScheme',
-    layout: 'lucidLayout',
-    density: 'lucidDensity',
-};
-
 /**
- * Choices with a default set by the administrator, and the setting holding it (Administration >
- * User Interface, see handlers/user-interface.js).
+ * Preference holding each choice, and the setting holding the administrator's value (Administration
+ * > Lucid, see helpers/options.js): they share their name.
  */
-const SETTINGS = {
-    layout: 'lucidLayout',
+const PREFERENCES = {
+    mode: MODE,
+    layout: LAYOUT,
+    density: DENSITY,
 };
 
 /**
@@ -68,12 +72,15 @@ const SETTINGS = {
  * - Theme: Lucid, Lucid Monochrome or Lucid Brut, EspoCRM's own theme preference. Shown only when
  *   users may choose their theme; the administrator's theme is marked as the default;
  * - Mode: Light, Dark, or System, which follows the operating system;
- * - Layout of the record view: Split or Classic, with a default set by the administrator;
+ * - Layout of the record view: Split or Classic;
  * - Density: Comfortable or Compact.
  *
- * Each choice is saved in the user's preferences and applies at once, without reloading the page.
- * Mode, layout and density stay available when the administrator imposes the theme: they are
- * personal choices, like the language.
+ * The administrator gives the mode, the layout and the density of everyone (Administration >
+ * Lucid), marked as the default, and decides for each whether users may change it: only those
+ * show here. Each choice is saved in the user's preferences and applies at once, without reloading
+ * the page; choosing the administrator's value stores nothing, so that the user keeps following it.
+ * Mode, layout and density stay available when the administrator imposes the theme. Without
+ * anything left to choose, the button is not shown.
  */
 export default class LucidAppearanceNavbarView extends View {
 
@@ -120,7 +127,7 @@ export default class LucidAppearanceNavbarView extends View {
                 value: item.value,
                 icon: item.icon,
                 label: label(item.label),
-                note: name in SETTINGS && item.value === this.getDefault(name) ? defaultNote : null,
+                note: item.value === getDefault(this.getConfig(), PREFERENCES[name]) ? defaultNote : null,
                 selected: item.value === this.getChoice(name),
             })),
         });
@@ -144,11 +151,15 @@ export default class LucidAppearanceNavbarView extends View {
             });
         }
 
-        groups.push(
-            group('mode', 'lucidMode'),
-            group('layout', 'lucidLayout'),
-            group('density', 'lucidDensity'),
-        );
+        [
+            ['mode', 'lucidMode'],
+            ['layout', 'lucidLayout'],
+            ['density', 'lucidDensity'],
+        ].forEach(([name, titleLabel]) => {
+            if (this.isEditable(name)) {
+                groups.push(group(name, titleLabel));
+            }
+        });
 
         return {
             enabled: this.enabled,
@@ -159,20 +170,24 @@ export default class LucidAppearanceNavbarView extends View {
     }
 
     setup() {
-        this.enabled = isLucidTheme(this);
+        this.enabled = false;
 
-        if (!this.enabled) {
+        if (!isLucidTheme(this)) {
             return;
         }
 
         // The stored preferences win over what the browser remembered from a previous session.
-        applyAppearance({
-            style: getStyle(this),
-            mode: this.getChoice('mode'),
-            density: this.getChoice('density'),
-        });
+        this.applyChoices();
 
         installThemeParams(this.getThemeManager(), () => isLucidTheme(this));
+
+        this.enabled = this.canChooseTheme() || Object.keys(PREFERENCES).some(name => this.isEditable(name));
+
+        // Saved from the Preferences page: applies at once, as from this menu.
+        this.listenTo(this.getPreferences(), 'update', () => {
+            this.applyChoices();
+            this.reRender();
+        });
 
         this.addActionHandler('lucidSetAppearance', (e, element) => {
             e.preventDefault();
@@ -253,29 +268,34 @@ export default class LucidAppearanceNavbarView extends View {
     }
 
     /**
-     * The administrator's default, or the first option.
-     *
-     * @param {'layout'} name
-     * @return {string}
+     * @private
      */
-    getDefault(name) {
-        const value = this.getConfig().get(SETTINGS[name]);
-
-        return this.isOption(name, value) ? value : OPTIONS[name][0].value;
+    applyChoices() {
+        applyAppearance({
+            style: getStyle(this),
+            mode: this.getChoice('mode'),
+            density: this.getChoice('density'),
+        });
     }
 
     /**
+     * Whether the administrator lets users change this choice.
+     *
+     * @param {'layout'|'mode'|'density'} name
+     * @return {boolean}
+     */
+    isEditable(name) {
+        return isUserEditable(this.getConfig(), PREFERENCES[name]);
+    }
+
+    /**
+     * The value that applies: the user's own, else the administrator's.
+     *
      * @param {'layout'|'mode'|'density'} name
      * @return {string}
      */
     getChoice(name) {
-        const value = this.getPreferences().get(PREFERENCES[name]);
-
-        if (this.isOption(name, value)) {
-            return value;
-        }
-
-        return name in SETTINGS ? this.getDefault(name) : OPTIONS[name][0].value;
+        return getValue(this.getConfig(), this.getPreferences(), PREFERENCES[name]);
     }
 
     /**
@@ -283,7 +303,12 @@ export default class LucidAppearanceNavbarView extends View {
      * @param {string} value
      */
     setChoice(name, value) {
-        if (!(name in PREFERENCES) || !this.isOption(name, value) || value === this.getChoice(name)) {
+        if (
+            !(name in PREFERENCES) ||
+            !this.isEditable(name) ||
+            !this.isOption(name, value) ||
+            value === this.getChoice(name)
+        ) {
             return;
         }
 
@@ -310,9 +335,10 @@ export default class LucidAppearanceNavbarView extends View {
     saveChoice(name, value) {
         applyAppearance({[name]: value});
 
-        // Set locally at once: a record shown again right after already reads the new layout.
+        // Set locally at once: a record shown again right after already reads the new layout. The
+        // administrator's value is stored as no choice, so that the user keeps following it.
         this.getPreferences()
-            .save({[PREFERENCES[name]]: value}, {patch: true})
+            .save({[PREFERENCES[name]]: toStoredValue(this.getConfig(), PREFERENCES[name], value)}, {patch: true})
             .catch(() => {});
 
         this.reRender();

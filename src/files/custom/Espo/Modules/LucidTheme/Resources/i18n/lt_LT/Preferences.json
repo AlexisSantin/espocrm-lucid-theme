@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Režimas",
+        "lucidLayout": "Išdėstymas",
+        "lucidDensity": "Tankis"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Šviesi",
+            "dark": "Tamsi",
+            "system": "Pagal sistemą"
+        },
+        "lucidLayout": {
+            "split": "Padalytas",
+            "classic": "Klasikinis"
+        },
+        "lucidDensity": {
+            "comfortable": "Patogus",
+            "compact": "Kompaktiškas"
+        }
+    }
+}

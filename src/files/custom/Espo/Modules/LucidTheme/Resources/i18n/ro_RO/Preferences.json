@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Mod",
+        "lucidLayout": "Aspect pagină",
+        "lucidDensity": "Densitate"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Luminos",
+            "dark": "Întunecat",
+            "system": "Sistem"
+        },
+        "lucidLayout": {
+            "split": "Împărțit",
+            "classic": "Clasic"
+        },
+        "lucidDensity": {
+            "comfortable": "Confortabilă",
+            "compact": "Compactă"
+        }
+    }
+}

@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Aspect pagină Lucid implicit"
+        "lucidColorScheme": "Mod",
+        "lucidColorSchemeUserEditable": "Utilizatorii o pot schimba",
+        "lucidLayout": "Aspect pagină",
+        "lucidLayoutUserEditable": "Utilizatorii o pot schimba",
+        "lucidDensity": "Densitate",
+        "lucidDensityUserEditable": "Utilizatorii o pot schimba"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Luminos",
+            "dark": "Întunecat",
+            "system": "Sistem"
+        },
         "lucidLayout": {
             "split": "Împărțit",
             "classic": "Clasic"
+        },
+        "lucidDensity": {
+            "comfortable": "Confortabilă",
+            "compact": "Compactă"
         }
     },
     "tooltips": {
-        "lucidLayout": "Se aplică utilizatorilor care nu și-au făcut propria alegere în meniul Aspect din bara de sus."
+        "lucidColorScheme": "Se aplică utilizatorilor care nu și-au făcut propria alegere în meniul Aspect din bara de sus.",
+        "lucidColorSchemeUserEditable": "Afișează această alegere în meniul Aspect și în Preferințele fiecărui utilizator. Când nu este bifat, valoarea dvs. se aplică tuturor.",
+        "lucidLayout": "Se aplică utilizatorilor care nu și-au făcut propria alegere în meniul Aspect din bara de sus.",
+        "lucidLayoutUserEditable": "Afișează această alegere în meniul Aspect și în Preferințele fiecărui utilizator. Când nu este bifat, valoarea dvs. se aplică tuturor.",
+        "lucidDensity": "Se aplică utilizatorilor care nu și-au făcut propria alegere în meniul Aspect din bara de sus.",
+        "lucidDensityUserEditable": "Afișează această alegere în meniul Aspect și în Preferințele fiecărui utilizator. Când nu este bifat, valoarea dvs. se aplică tuturor."
     }
 }

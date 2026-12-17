@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "موڈ",
+        "lucidLayout": "ترتیب",
+        "lucidDensity": "کثافت"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "روشن",
+            "dark": "تاریک",
+            "system": "سسٹم کے مطابق"
+        },
+        "lucidLayout": {
+            "split": "منقسم",
+            "classic": "کلاسیکی"
+        },
+        "lucidDensity": {
+            "comfortable": "آرام دہ",
+            "compact": "مختصر"
+        }
+    }
+}

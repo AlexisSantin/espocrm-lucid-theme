@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Privzeta postavitev Lucid"
+        "lucidColorScheme": "Način",
+        "lucidColorSchemeUserEditable": "Uporabniki lahko to spremenijo",
+        "lucidLayout": "Postavitev",
+        "lucidLayoutUserEditable": "Uporabniki lahko to spremenijo",
+        "lucidDensity": "Gostota",
+        "lucidDensityUserEditable": "Uporabniki lahko to spremenijo"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Svetlo",
+            "dark": "Temno",
+            "system": "Po sistemu"
+        },
         "lucidLayout": {
             "split": "Razdeljena",
             "classic": "Klasična"
+        },
+        "lucidDensity": {
+            "comfortable": "Udobna",
+            "compact": "Strnjena"
         }
     },
     "tooltips": {
-        "lucidLayout": "Velja za uporabnike, ki niso sami izbrali v meniju Videz v zgornji vrstici."
+        "lucidColorScheme": "Velja za uporabnike, ki niso sami izbrali v meniju Videz v zgornji vrstici.",
+        "lucidColorSchemeUserEditable": "Prikaže to izbiro v meniju Videz in v nastavitvah vsakega uporabnika. Če ni označeno, vaša vrednost velja za vse.",
+        "lucidLayout": "Velja za uporabnike, ki niso sami izbrali v meniju Videz v zgornji vrstici.",
+        "lucidLayoutUserEditable": "Prikaže to izbiro v meniju Videz in v nastavitvah vsakega uporabnika. Če ni označeno, vaša vrednost velja za vse.",
+        "lucidDensity": "Velja za uporabnike, ki niso sami izbrali v meniju Videz v zgornji vrstici.",
+        "lucidDensityUserEditable": "Prikaže to izbiro v meniju Videz in v nastavitvah vsakega uporabnika. Če ni označeno, vaša vrednost velja za vse."
     }
 }

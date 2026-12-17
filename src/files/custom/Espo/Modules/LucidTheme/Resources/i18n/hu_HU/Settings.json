@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "A Lucid alapértelmezett elrendezése"
+        "lucidColorScheme": "Mód",
+        "lucidColorSchemeUserEditable": "A felhasználók módosíthatják",
+        "lucidLayout": "Elrendezés",
+        "lucidLayoutUserEditable": "A felhasználók módosíthatják",
+        "lucidDensity": "Sűrűség",
+        "lucidDensityUserEditable": "A felhasználók módosíthatják"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Világos",
+            "dark": "Sötét",
+            "system": "Rendszer"
+        },
         "lucidLayout": {
             "split": "Osztott",
             "classic": "Klasszikus"
+        },
+        "lucidDensity": {
+            "comfortable": "Kényelmes",
+            "compact": "Tömör"
         }
     },
     "tooltips": {
-        "lucidLayout": "Azokra a felhasználókra vonatkozik, akik nem választottak maguk a felső sáv Megjelenés menüjében."
+        "lucidColorScheme": "Azokra a felhasználókra vonatkozik, akik nem választottak maguk a felső sáv Megjelenés menüjében.",
+        "lucidColorSchemeUserEditable": "Megjeleníti ezt a választást a Megjelenés menüben és minden felhasználó beállításaiban. Ha nincs bejelölve, az Ön értéke mindenkire érvényes.",
+        "lucidLayout": "Azokra a felhasználókra vonatkozik, akik nem választottak maguk a felső sáv Megjelenés menüjében.",
+        "lucidLayoutUserEditable": "Megjeleníti ezt a választást a Megjelenés menüben és minden felhasználó beállításaiban. Ha nincs bejelölve, az Ön értéke mindenkire érvényes.",
+        "lucidDensity": "Azokra a felhasználókra vonatkozik, akik nem választottak maguk a felső sáv Megjelenés menüjében.",
+        "lucidDensityUserEditable": "Megjeleníti ezt a választást a Megjelenés menüben és minden felhasználó beállításaiban. Ha nincs bejelölve, az Ön értéke mindenkire érvényes."
     }
 }

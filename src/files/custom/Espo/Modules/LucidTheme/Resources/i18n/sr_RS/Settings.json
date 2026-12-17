@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Podrazumevani raspored Lucid"
+        "lucidColorScheme": "Režim",
+        "lucidColorSchemeUserEditable": "Korisnici to mogu promeniti",
+        "lucidLayout": "Raspored",
+        "lucidLayoutUserEditable": "Korisnici to mogu promeniti",
+        "lucidDensity": "Gustina",
+        "lucidDensityUserEditable": "Korisnici to mogu promeniti"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Svetla",
+            "dark": "Tamna",
+            "system": "Prema sistemu"
+        },
         "lucidLayout": {
             "split": "Podeljen",
             "classic": "Klasičan"
+        },
+        "lucidDensity": {
+            "comfortable": "Udobna",
+            "compact": "Kompaktna"
         }
     },
     "tooltips": {
-        "lucidLayout": "Primenjuje se na korisnike koji nisu sami izabrali u meniju Izgled na gornjoj traci."
+        "lucidColorScheme": "Primenjuje se na korisnike koji nisu sami izabrali u meniju Izgled na gornjoj traci.",
+        "lucidColorSchemeUserEditable": "Prikazuje ovaj izbor u meniju Izgled i u podešavanjima svakog korisnika. Ako nije označeno, vaša vrednost važi za sve.",
+        "lucidLayout": "Primenjuje se na korisnike koji nisu sami izabrali u meniju Izgled na gornjoj traci.",
+        "lucidLayoutUserEditable": "Prikazuje ovaj izbor u meniju Izgled i u podešavanjima svakog korisnika. Ako nije označeno, vaša vrednost važi za sve.",
+        "lucidDensity": "Primenjuje se na korisnike koji nisu sami izabrali u meniju Izgled na gornjoj traci.",
+        "lucidDensityUserEditable": "Prikazuje ovaj izbor u meniju Izgled i u podešavanjima svakog korisnika. Ako nije označeno, vaša vrednost važi za sve."
     }
 }

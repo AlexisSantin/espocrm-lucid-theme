@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Chế độ",
+        "lucidLayout": "Bố cục",
+        "lucidDensity": "Mật độ"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Sáng",
+            "dark": "Tối",
+            "system": "Theo hệ thống"
+        },
+        "lucidLayout": {
+            "split": "Chia đôi",
+            "classic": "Cổ điển"
+        },
+        "lucidDensity": {
+            "comfortable": "Thoải mái",
+            "compact": "Gọn"
+        }
+    }
+}

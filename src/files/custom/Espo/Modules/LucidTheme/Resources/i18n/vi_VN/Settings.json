@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Bố cục Lucid mặc định"
+        "lucidColorScheme": "Chế độ",
+        "lucidColorSchemeUserEditable": "Người dùng có thể thay đổi",
+        "lucidLayout": "Bố cục",
+        "lucidLayoutUserEditable": "Người dùng có thể thay đổi",
+        "lucidDensity": "Mật độ",
+        "lucidDensityUserEditable": "Người dùng có thể thay đổi"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Sáng",
+            "dark": "Tối",
+            "system": "Theo hệ thống"
+        },
         "lucidLayout": {
             "split": "Chia đôi",
             "classic": "Cổ điển"
+        },
+        "lucidDensity": {
+            "comfortable": "Thoải mái",
+            "compact": "Gọn"
         }
     },
     "tooltips": {
-        "lucidLayout": "Áp dụng cho người dùng chưa tự chọn trong menu Giao diện trên thanh trên cùng."
+        "lucidColorScheme": "Áp dụng cho người dùng chưa tự chọn trong menu Giao diện trên thanh trên cùng.",
+        "lucidColorSchemeUserEditable": "Hiển thị lựa chọn này trong menu Giao diện và trong Tùy chọn của mỗi người dùng. Khi bỏ chọn, giá trị của bạn áp dụng cho mọi người.",
+        "lucidLayout": "Áp dụng cho người dùng chưa tự chọn trong menu Giao diện trên thanh trên cùng.",
+        "lucidLayoutUserEditable": "Hiển thị lựa chọn này trong menu Giao diện và trong Tùy chọn của mỗi người dùng. Khi bỏ chọn, giá trị của bạn áp dụng cho mọi người.",
+        "lucidDensity": "Áp dụng cho người dùng chưa tự chọn trong menu Giao diện trên thanh trên cùng.",
+        "lucidDensityUserEditable": "Hiển thị lựa chọn này trong menu Giao diện và trong Tùy chọn của mỗi người dùng. Khi bỏ chọn, giá trị của bạn áp dụng cho mọi người."
     }
 }

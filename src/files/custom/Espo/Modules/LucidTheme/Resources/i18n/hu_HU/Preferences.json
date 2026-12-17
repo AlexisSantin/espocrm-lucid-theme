@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Mód",
+        "lucidLayout": "Elrendezés",
+        "lucidDensity": "Sűrűség"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Világos",
+            "dark": "Sötét",
+            "system": "Rendszer"
+        },
+        "lucidLayout": {
+            "split": "Osztott",
+            "classic": "Klasszikus"
+        },
+        "lucidDensity": {
+            "comfortable": "Kényelmes",
+            "compact": "Tömör"
+        }
+    }
+}

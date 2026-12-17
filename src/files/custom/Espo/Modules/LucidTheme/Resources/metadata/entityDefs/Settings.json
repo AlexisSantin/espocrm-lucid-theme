@@ -1,5 +1,20 @@
 {
     "fields": {
+        "lucidColorScheme": {
+            "type": "enum",
+            "options": [
+                "light",
+                "dark",
+                "system"
+            ],
+            "default": "light",
+            "tooltip": true
+        },
+        "lucidColorSchemeUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
         "lucidLayout": {
             "type": "enum",
             "options": [
@@ -7,6 +22,25 @@
                 "classic"
             ],
             "default": "split",
+            "tooltip": true
+        },
+        "lucidLayoutUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "lucidDensity": {
+            "type": "enum",
+            "options": [
+                "comfortable",
+                "compact"
+            ],
+            "default": "comfortable",
+            "tooltip": true
+        },
+        "lucidDensityUserEditable": {
+            "type": "bool",
+            "default": true,
             "tooltip": true
         }
     }

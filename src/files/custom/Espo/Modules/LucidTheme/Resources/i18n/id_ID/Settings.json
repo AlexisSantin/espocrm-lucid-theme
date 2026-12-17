@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Tata letak Lucid bawaan"
+        "lucidColorScheme": "Mode",
+        "lucidColorSchemeUserEditable": "Pengguna dapat mengubahnya",
+        "lucidLayout": "Tata letak",
+        "lucidLayoutUserEditable": "Pengguna dapat mengubahnya",
+        "lucidDensity": "Kepadatan",
+        "lucidDensityUserEditable": "Pengguna dapat mengubahnya"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Terang",
+            "dark": "Gelap",
+            "system": "Sistem"
+        },
         "lucidLayout": {
             "split": "Terbagi",
             "classic": "Klasik"
+        },
+        "lucidDensity": {
+            "comfortable": "Nyaman",
+            "compact": "Ringkas"
         }
     },
     "tooltips": {
-        "lucidLayout": "Berlaku untuk pengguna yang belum menentukan pilihan sendiri di menu Tampilan pada bilah atas."
+        "lucidColorScheme": "Berlaku untuk pengguna yang belum menentukan pilihan sendiri di menu Tampilan pada bilah atas.",
+        "lucidColorSchemeUserEditable": "Menampilkan pilihan ini di menu Tampilan dan di Preferensi setiap pengguna. Jika tidak dicentang, nilai Anda berlaku untuk semua.",
+        "lucidLayout": "Berlaku untuk pengguna yang belum menentukan pilihan sendiri di menu Tampilan pada bilah atas.",
+        "lucidLayoutUserEditable": "Menampilkan pilihan ini di menu Tampilan dan di Preferensi setiap pengguna. Jika tidak dicentang, nilai Anda berlaku untuk semua.",
+        "lucidDensity": "Berlaku untuk pengguna yang belum menentukan pilihan sendiri di menu Tampilan pada bilah atas.",
+        "lucidDensityUserEditable": "Menampilkan pilihan ini di menu Tampilan dan di Preferensi setiap pengguna. Jika tidak dicentang, nilai Anda berlaku untuk semua."
     }
 }

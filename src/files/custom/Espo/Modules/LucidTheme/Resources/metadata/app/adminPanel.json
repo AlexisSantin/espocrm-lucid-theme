@@ -1,0 +1,14 @@
+{
+    "customization": {
+        "itemList": [
+            "__APPEND__",
+            {
+                "url": "#Admin/lucid",
+                "label": "Lucid",
+                "iconClass": "fas fa-palette",
+                "description": "lucid",
+                "recordView": "lucid-theme:views/admin/settings"
+            }
+        ]
+    }
+}

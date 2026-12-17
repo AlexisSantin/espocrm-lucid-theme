@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "模式",
+        "lucidLayout": "布局",
+        "lucidDensity": "密度"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "浅色",
+            "dark": "深色",
+            "system": "跟随系统"
+        },
+        "lucidLayout": {
+            "split": "分栏",
+            "classic": "经典"
+        },
+        "lucidDensity": {
+            "comfortable": "宽松",
+            "compact": "紧凑"
+        }
+    }
+}

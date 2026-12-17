@@ -44,8 +44,15 @@ use Espo\ORM\EntityManager;
  * Lucid, and each user's own style becomes their theme. Users who had chosen the Lucid theme
  * without a style of their own saw the default style: they get its theme.
  *
- * Running it again changes nothing: it only touches what still refers to the old names, and never
- * replaces a layout already chosen.
+ * Up to 0.24, the mode and the density had no administrator's value: everyone started in Light and
+ * Comfortable, which were stored as soon as the preferences were saved. The administrator now gives
+ * them (Administration > Lucid) and decides whether users may change them. When those settings are
+ * new, they are added with the previous behaviour (Light, Split, Comfortable, all changeable), and
+ * the stored Light and Comfortable become "no choice", so that these users follow the
+ * administrator's value from now on; the look does not change.
+ *
+ * Running it again changes nothing: it only touches what still refers to the old names, never
+ * replaces a layout already chosen, and adds only the settings that are missing.
  */
 class AfterInstall
 {
@@ -53,6 +60,22 @@ class AfterInstall
     private const THEME = 'Lucid';
     private const LAYOUT = 'lucidLayout';
     private const STYLE = 'lucidStyle';
+
+    /** Settings of Administration > Lucid, with the behaviour of earlier versions. */
+    private const SETTING_DEFAULTS = [
+        'lucidColorScheme' => 'light',
+        'lucidColorSchemeUserEditable' => true,
+        'lucidLayout' => 'split',
+        'lucidLayoutUserEditable' => true,
+        'lucidDensity' => 'comfortable',
+        'lucidDensityUserEditable' => true,
+    ];
+
+    /** The values everyone had before the administrator could set them. */
+    private const FORMER_DEFAULTS = [
+        'lucidColorScheme' => 'light',
+        'lucidDensity' => 'comfortable',
+    ];
 
     /** Themes of the former styles. */
     private const STYLE_THEMES = [
@@ -69,6 +92,9 @@ class AfterInstall
 
         $config = $container->getByClass(Config::class);
         $configWriter = $container->getByClass(InjectableFactory::class)->create(ConfigWriter::class);
+
+        // The settings of Administration > Lucid appear with this version.
+        $areSettingsNew = !$config->has('lucidColorSchemeUserEditable');
 
         $systemTheme = $config->get('theme');
         $wasSystemClassic = $systemTheme === self::OLD_CLASSIC_THEME;
@@ -180,6 +206,77 @@ class AfterInstall
                 }
             }
         }
+
+        if ($areSettingsNew) {
+            $this->followAdministrator();
+        }
+
+        $this->addMissingSettings($configWriter, $config);
+    }
+
+    /**
+     * The stored former defaults become "no choice": these users follow the administrator's value.
+     */
+    private function followAdministrator(): void
+    {
+        $query = $this->entityManager
+            ->getQueryBuilder()
+            ->select()
+            ->from('Preferences')
+            ->select(['id', 'data'])
+            ->build();
+
+        $sth = $this->entityManager->getQueryExecutor()->execute($query);
+
+        $ids = [];
+
+        while ($row = $sth->fetch()) {
+            $data = json_decode($row['data'] ?? '', true);
+
+            if (!is_array($data)) {
+                continue;
+            }
+
+            foreach (self::FORMER_DEFAULTS as $name => $value) {
+                if (($data[$name] ?? null) === $value) {
+                    $ids[] = $row['id'];
+
+                    break;
+                }
+            }
+        }
+
+        foreach ($ids as $id) {
+            $preferences = $this->entityManager->getEntityById('Preferences', $id);
+
+            if (!$preferences) {
+                continue;
+            }
+
+            foreach (self::FORMER_DEFAULTS as $name => $value) {
+                if ($preferences->get($name) === $value) {
+                    $preferences->set($name, '');
+                }
+            }
+
+            $this->entityManager->saveEntity($preferences);
+        }
+    }
+
+    private function addMissingSettings(ConfigWriter $configWriter, Config $config): void
+    {
+        $values = array_filter(
+            self::SETTING_DEFAULTS,
+            fn (string $name) => !$config->has($name),
+            ARRAY_FILTER_USE_KEY
+        );
+
+        if (!$values) {
+            return;
+        }
+
+        $configWriter->setMultiple($values);
+        $configWriter->save();
     }
 
     /**

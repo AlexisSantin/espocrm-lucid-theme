@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "الوضع",
+        "lucidLayout": "التخطيط",
+        "lucidDensity": "الكثافة"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "فاتح",
+            "dark": "داكن",
+            "system": "حسب النظام"
+        },
+        "lucidLayout": {
+            "split": "مقسوم",
+            "classic": "كلاسيكي"
+        },
+        "lucidDensity": {
+            "comfortable": "مريحة",
+            "compact": "مضغوطة"
+        }
+    }
+}

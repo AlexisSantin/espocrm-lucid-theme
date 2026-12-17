@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Režim",
+        "lucidLayout": "Rozloženie",
+        "lucidDensity": "Hustota"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Svetlý",
+            "dark": "Tmavý",
+            "system": "Podľa systému"
+        },
+        "lucidLayout": {
+            "split": "Rozdelené",
+            "classic": "Klasické"
+        },
+        "lucidDensity": {
+            "comfortable": "Pohodlná",
+            "compact": "Kompaktná"
+        }
+    }
+}

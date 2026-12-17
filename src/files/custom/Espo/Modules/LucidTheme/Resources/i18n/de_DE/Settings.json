@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Standardlayout von Lucid"
+        "lucidColorScheme": "Modus",
+        "lucidColorSchemeUserEditable": "Von Benutzern änderbar",
+        "lucidLayout": "Layout",
+        "lucidLayoutUserEditable": "Von Benutzern änderbar",
+        "lucidDensity": "Dichte",
+        "lucidDensityUserEditable": "Von Benutzern änderbar"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Hell",
+            "dark": "Dunkel",
+            "system": "System"
+        },
         "lucidLayout": {
             "split": "Geteilt",
             "classic": "Klassisch"
+        },
+        "lucidDensity": {
+            "comfortable": "Komfortabel",
+            "compact": "Kompakt"
         }
     },
     "tooltips": {
-        "lucidLayout": "Gilt für Benutzer, die im Menü „Darstellung“ der oberen Leiste keine eigene Wahl getroffen haben."
+        "lucidColorScheme": "Gilt für Benutzer, die im Menü „Darstellung“ der oberen Leiste keine eigene Wahl getroffen haben.",
+        "lucidColorSchemeUserEditable": "Zeigt diese Wahl im Menü „Darstellung“ und in den Einstellungen jedes Benutzers. Wenn nicht angehakt, gilt Ihr Wert für alle.",
+        "lucidLayout": "Gilt für Benutzer, die im Menü „Darstellung“ der oberen Leiste keine eigene Wahl getroffen haben.",
+        "lucidLayoutUserEditable": "Zeigt diese Wahl im Menü „Darstellung“ und in den Einstellungen jedes Benutzers. Wenn nicht angehakt, gilt Ihr Wert für alle.",
+        "lucidDensity": "Gilt für Benutzer, die im Menü „Darstellung“ der oberen Leiste keine eigene Wahl getroffen haben.",
+        "lucidDensityUserEditable": "Zeigt diese Wahl im Menü „Darstellung“ und in den Einstellungen jedes Benutzers. Wenn nicht angehakt, gilt Ihr Wert für alle."
     }
 }

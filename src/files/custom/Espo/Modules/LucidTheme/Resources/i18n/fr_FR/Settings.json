@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Disposition Lucid par défaut"
+        "lucidColorScheme": "Mode",
+        "lucidColorSchemeUserEditable": "Modifiable par les utilisateurs",
+        "lucidLayout": "Disposition",
+        "lucidLayoutUserEditable": "Modifiable par les utilisateurs",
+        "lucidDensity": "Densité",
+        "lucidDensityUserEditable": "Modifiable par les utilisateurs"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Clair",
+            "dark": "Sombre",
+            "system": "Système"
+        },
         "lucidLayout": {
             "split": "Côte à côte",
             "classic": "Classique"
+        },
+        "lucidDensity": {
+            "comfortable": "Confortable",
+            "compact": "Compacte"
         }
     },
     "tooltips": {
-        "lucidLayout": "S'applique aux utilisateurs qui n'ont pas fait leur propre choix dans le menu Apparence de la barre du haut."
+        "lucidColorScheme": "S'applique aux utilisateurs qui n'ont pas fait leur propre choix dans le menu Apparence de la barre du haut.",
+        "lucidColorSchemeUserEditable": "Affiche ce choix dans le menu Apparence et dans les Préférences de chaque utilisateur. Décoché, votre valeur s'applique à tous.",
+        "lucidLayout": "S'applique aux utilisateurs qui n'ont pas fait leur propre choix dans le menu Apparence de la barre du haut.",
+        "lucidLayoutUserEditable": "Affiche ce choix dans le menu Apparence et dans les Préférences de chaque utilisateur. Décoché, votre valeur s'applique à tous.",
+        "lucidDensity": "S'applique aux utilisateurs qui n'ont pas fait leur propre choix dans le menu Apparence de la barre du haut.",
+        "lucidDensityUserEditable": "Affiche ce choix dans le menu Apparence et dans les Préférences de chaque utilisateur. Décoché, votre valeur s'applique à tous."
     }
 }

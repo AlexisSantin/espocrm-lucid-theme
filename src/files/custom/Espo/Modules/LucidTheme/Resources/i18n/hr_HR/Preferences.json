@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Način",
+        "lucidLayout": "Raspored",
+        "lucidDensity": "Gustoća"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Svijetlo",
+            "dark": "Tamno",
+            "system": "Prema sustavu"
+        },
+        "lucidLayout": {
+            "split": "Podijeljeni",
+            "classic": "Klasični"
+        },
+        "lucidDensity": {
+            "comfortable": "Udobna",
+            "compact": "Kompaktna"
+        }
+    }
+}

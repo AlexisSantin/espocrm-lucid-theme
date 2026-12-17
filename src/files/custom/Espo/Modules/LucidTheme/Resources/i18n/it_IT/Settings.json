@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Layout predefinito di Lucid"
+        "lucidColorScheme": "Modalità",
+        "lucidColorSchemeUserEditable": "Modificabile dagli utenti",
+        "lucidLayout": "Layout",
+        "lucidLayoutUserEditable": "Modificabile dagli utenti",
+        "lucidDensity": "Densità",
+        "lucidDensityUserEditable": "Modificabile dagli utenti"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Chiaro",
+            "dark": "Scuro",
+            "system": "Sistema"
+        },
         "lucidLayout": {
             "split": "Diviso",
             "classic": "Classico"
+        },
+        "lucidDensity": {
+            "comfortable": "Comoda",
+            "compact": "Compatta"
         }
     },
     "tooltips": {
-        "lucidLayout": "Si applica agli utenti che non hanno fatto una propria scelta nel menu Aspetto della barra superiore."
+        "lucidColorScheme": "Si applica agli utenti che non hanno fatto una propria scelta nel menu Aspetto della barra superiore.",
+        "lucidColorSchemeUserEditable": "Mostra questa scelta nel menu Aspetto e nelle Preferenze di ogni utente. Se non selezionato, il tuo valore si applica a tutti.",
+        "lucidLayout": "Si applica agli utenti che non hanno fatto una propria scelta nel menu Aspetto della barra superiore.",
+        "lucidLayoutUserEditable": "Mostra questa scelta nel menu Aspetto e nelle Preferenze di ogni utente. Se non selezionato, il tuo valore si applica a tutti.",
+        "lucidDensity": "Si applica agli utenti che non hanno fatto una propria scelta nel menu Aspetto della barra superiore.",
+        "lucidDensityUserEditable": "Mostra questa scelta nel menu Aspetto e nelle Preferenze di ogni utente. Se non selezionato, il tuo valore si applica a tutti."
     }
 }

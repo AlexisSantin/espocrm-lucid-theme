@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Режим",
+        "lucidLayout": "Оформление",
+        "lucidDensity": "Плътност"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Светъл",
+            "dark": "Тъмен",
+            "system": "Според системата"
+        },
+        "lucidLayout": {
+            "split": "Разделено",
+            "classic": "Класическо"
+        },
+        "lucidDensity": {
+            "comfortable": "Удобна",
+            "compact": "Компактна"
+        }
+    }
+}

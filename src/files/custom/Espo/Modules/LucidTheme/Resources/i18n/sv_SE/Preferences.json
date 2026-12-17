@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Läge",
+        "lucidLayout": "Layout",
+        "lucidDensity": "Täthet"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Ljust",
+            "dark": "Mörkt",
+            "system": "System"
+        },
+        "lucidLayout": {
+            "split": "Delad",
+            "classic": "Klassisk"
+        },
+        "lucidDensity": {
+            "comfortable": "Bekväm",
+            "compact": "Kompakt"
+        }
+    }
+}

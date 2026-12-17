@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Varsayılan Lucid düzeni"
+        "lucidColorScheme": "Mod",
+        "lucidColorSchemeUserEditable": "Kullanıcılar değiştirebilir",
+        "lucidLayout": "Düzen",
+        "lucidLayoutUserEditable": "Kullanıcılar değiştirebilir",
+        "lucidDensity": "Yoğunluk",
+        "lucidDensityUserEditable": "Kullanıcılar değiştirebilir"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Açık",
+            "dark": "Koyu",
+            "system": "Sistem"
+        },
         "lucidLayout": {
             "split": "Bölünmüş",
             "classic": "Klasik"
+        },
+        "lucidDensity": {
+            "comfortable": "Rahat",
+            "compact": "Sıkı"
         }
     },
     "tooltips": {
-        "lucidLayout": "Üst çubuktaki Görünüm menüsünde kendi seçimini yapmamış kullanıcılar için geçerlidir."
+        "lucidColorScheme": "Üst çubuktaki Görünüm menüsünde kendi seçimini yapmamış kullanıcılar için geçerlidir.",
+        "lucidColorSchemeUserEditable": "Bu seçimi Görünüm menüsünde ve her kullanıcının Tercihlerinde gösterir. İşaretli değilse değeriniz herkes için geçerlidir.",
+        "lucidLayout": "Üst çubuktaki Görünüm menüsünde kendi seçimini yapmamış kullanıcılar için geçerlidir.",
+        "lucidLayoutUserEditable": "Bu seçimi Görünüm menüsünde ve her kullanıcının Tercihlerinde gösterir. İşaretli değilse değeriniz herkes için geçerlidir.",
+        "lucidDensity": "Üst çubuktaki Görünüm menüsünde kendi seçimini yapmamış kullanıcılar için geçerlidir.",
+        "lucidDensityUserEditable": "Bu seçimi Görünüm menüsünde ve her kullanıcının Tercihlerinde gösterir. İşaretli değilse değeriniz herkes için geçerlidir."
     }
 }

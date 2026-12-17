@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Režīms",
+        "lucidLayout": "Izkārtojums",
+        "lucidDensity": "Blīvums"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Gaišs",
+            "dark": "Tumšs",
+            "system": "Atbilstoši sistēmai"
+        },
+        "lucidLayout": {
+            "split": "Sadalīts",
+            "classic": "Klasisks"
+        },
+        "lucidDensity": {
+            "comfortable": "Ērts",
+            "compact": "Kompakts"
+        }
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Mod",
+        "lucidLayout": "Düzen",
+        "lucidDensity": "Yoğunluk"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Açık",
+            "dark": "Koyu",
+            "system": "Sistem"
+        },
+        "lucidLayout": {
+            "split": "Bölünmüş",
+            "classic": "Klasik"
+        },
+        "lucidDensity": {
+            "comfortable": "Rahat",
+            "compact": "Sıkı"
+        }
+    }
+}

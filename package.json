@@ -1,9 +1,10 @@
 {
   "name": "espocrm-ext-lucid-theme",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "description": "Lucid: a light, readable and accessible theme for EspoCRM",
   "scripts": {
     "watch": "node scripts/watch.js",
+    "test": "node --test tests/*.test.js",
     "copy": "node build --copy",
     "composer-install": "node build --composer-install",
     "sync": "node build --copy",

@@ -1,0 +1,31 @@
+[
+    {
+        "label": "lucidScheme",
+        "rows": [
+            [
+                {
+                    "name": "lucidColorScheme"
+                },
+                {
+                    "name": "lucidColorSchemeUserEditable"
+                }
+            ],
+            [
+                {
+                    "name": "lucidLayout"
+                },
+                {
+                    "name": "lucidLayoutUserEditable"
+                }
+            ],
+            [
+                {
+                    "name": "lucidDensity"
+                },
+                {
+                    "name": "lucidDensityUserEditable"
+                }
+            ]
+        ]
+    }
+]

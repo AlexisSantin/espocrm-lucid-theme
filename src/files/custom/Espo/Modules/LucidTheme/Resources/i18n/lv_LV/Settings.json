@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Lucid noklusējuma izkārtojums"
+        "lucidColorScheme": "Režīms",
+        "lucidColorSchemeUserEditable": "Lietotāji var to mainīt",
+        "lucidLayout": "Izkārtojums",
+        "lucidLayoutUserEditable": "Lietotāji var to mainīt",
+        "lucidDensity": "Blīvums",
+        "lucidDensityUserEditable": "Lietotāji var to mainīt"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Gaišs",
+            "dark": "Tumšs",
+            "system": "Atbilstoši sistēmai"
+        },
         "lucidLayout": {
             "split": "Sadalīts",
             "classic": "Klasisks"
+        },
+        "lucidDensity": {
+            "comfortable": "Ērts",
+            "compact": "Kompakts"
         }
     },
     "tooltips": {
-        "lucidLayout": "Attiecas uz lietotājiem, kuri paši nav izvēlējušies augšējās joslas izvēlnē “Izskats”."
+        "lucidColorScheme": "Attiecas uz lietotājiem, kuri paši nav izvēlējušies augšējās joslas izvēlnē “Izskats”.",
+        "lucidColorSchemeUserEditable": "Rāda šo izvēli izvēlnē “Izskats” un katra lietotāja iestatījumos. Ja nav atzīmēts, jūsu vērtība attiecas uz visiem.",
+        "lucidLayout": "Attiecas uz lietotājiem, kuri paši nav izvēlējušies augšējās joslas izvēlnē “Izskats”.",
+        "lucidLayoutUserEditable": "Rāda šo izvēli izvēlnē “Izskats” un katra lietotāja iestatījumos. Ja nav atzīmēts, jūsu vērtība attiecas uz visiem.",
+        "lucidDensity": "Attiecas uz lietotājiem, kuri paši nav izvēlējušies augšējās joslas izvēlnē “Izskats”.",
+        "lucidDensityUserEditable": "Rāda šo izvēli izvēlnē “Izskats” un katra lietotāja iestatījumos. Ja nav atzīmēts, jūsu vērtība attiecas uz visiem."
     }
 }

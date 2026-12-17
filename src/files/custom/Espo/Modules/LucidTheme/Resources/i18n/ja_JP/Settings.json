@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Lucid の既定のレイアウト"
+        "lucidColorScheme": "モード",
+        "lucidColorSchemeUserEditable": "ユーザーが変更可能",
+        "lucidLayout": "レイアウト",
+        "lucidLayoutUserEditable": "ユーザーが変更可能",
+        "lucidDensity": "表示密度",
+        "lucidDensityUserEditable": "ユーザーが変更可能"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "ライト",
+            "dark": "ダーク",
+            "system": "システム設定"
+        },
         "lucidLayout": {
             "split": "分割",
             "classic": "クラシック"
+        },
+        "lucidDensity": {
+            "comfortable": "ゆったり",
+            "compact": "コンパクト"
         }
     },
     "tooltips": {
-        "lucidLayout": "上部バーの「外観」メニューで自分で選択していないユーザーに適用されます。"
+        "lucidColorScheme": "上部バーの「外観」メニューで自分で選択していないユーザーに適用されます。",
+        "lucidColorSchemeUserEditable": "この選択を「外観」メニューと各ユーザーの個人設定に表示します。オフにすると、あなたの値が全員に適用されます。",
+        "lucidLayout": "上部バーの「外観」メニューで自分で選択していないユーザーに適用されます。",
+        "lucidLayoutUserEditable": "この選択を「外観」メニューと各ユーザーの個人設定に表示します。オフにすると、あなたの値が全員に適用されます。",
+        "lucidDensity": "上部バーの「外観」メニューで自分で選択していないユーザーに適用されます。",
+        "lucidDensityUserEditable": "この選択を「外観」メニューと各ユーザーの個人設定に表示します。オフにすると、あなたの値が全員に適用されます。"
     }
 }

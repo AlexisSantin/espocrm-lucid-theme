@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Λειτουργία",
+        "lucidLayout": "Διάταξη",
+        "lucidDensity": "Πυκνότητα"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Φωτεινό",
+            "dark": "Σκοτεινό",
+            "system": "Σύστημα"
+        },
+        "lucidLayout": {
+            "split": "Διαιρεμένη",
+            "classic": "Κλασική"
+        },
+        "lucidDensity": {
+            "comfortable": "Άνετη",
+            "compact": "Συμπαγής"
+        }
+    }
+}

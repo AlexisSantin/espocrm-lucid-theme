@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "Mode",
+        "lucidLayout": "Tata letak",
+        "lucidDensity": "Kepadatan"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "Terang",
+            "dark": "Gelap",
+            "system": "Sistem"
+        },
+        "lucidLayout": {
+            "split": "Terbagi",
+            "classic": "Klasik"
+        },
+        "lucidDensity": {
+            "comfortable": "Nyaman",
+            "compact": "Ringkas"
+        }
+    }
+}

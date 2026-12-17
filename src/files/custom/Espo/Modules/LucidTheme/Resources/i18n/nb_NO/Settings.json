@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Standardoppsett for Lucid"
+        "lucidColorScheme": "Modus",
+        "lucidColorSchemeUserEditable": "Brukerne kan endre det",
+        "lucidLayout": "Oppsett",
+        "lucidLayoutUserEditable": "Brukerne kan endre det",
+        "lucidDensity": "Tetthet",
+        "lucidDensityUserEditable": "Brukerne kan endre det"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Lys",
+            "dark": "Mørk",
+            "system": "System"
+        },
         "lucidLayout": {
             "split": "Delt",
             "classic": "Klassisk"
+        },
+        "lucidDensity": {
+            "comfortable": "Komfortabel",
+            "compact": "Kompakt"
         }
     },
     "tooltips": {
-        "lucidLayout": "Gjelder brukere som ikke har gjort sitt eget valg i menyen Utseende i topplinjen."
+        "lucidColorScheme": "Gjelder brukere som ikke har gjort sitt eget valg i menyen Utseende i topplinjen.",
+        "lucidColorSchemeUserEditable": "Viser dette valget i menyen Utseende og i innstillingene til hver bruker. Når det ikke er avkrysset, gjelder verdien din for alle.",
+        "lucidLayout": "Gjelder brukere som ikke har gjort sitt eget valg i menyen Utseende i topplinjen.",
+        "lucidLayoutUserEditable": "Viser dette valget i menyen Utseende og i innstillingene til hver bruker. Når det ikke er avkrysset, gjelder verdien din for alle.",
+        "lucidDensity": "Gjelder brukere som ikke har gjort sitt eget valg i menyen Utseende i topplinjen.",
+        "lucidDensityUserEditable": "Viser dette valget i menyen Utseende og i innstillingene til hver bruker. Når det ikke er avkrysset, gjelder verdien din for alle."
     }
 }

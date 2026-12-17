@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Disposição predefinida do Lucid"
+        "lucidColorScheme": "Modo",
+        "lucidColorSchemeUserEditable": "Os utilizadores podem alterar",
+        "lucidLayout": "Disposição",
+        "lucidLayoutUserEditable": "Os utilizadores podem alterar",
+        "lucidDensity": "Densidade",
+        "lucidDensityUserEditable": "Os utilizadores podem alterar"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Claro",
+            "dark": "Escuro",
+            "system": "Sistema"
+        },
         "lucidLayout": {
             "split": "Dividida",
             "classic": "Clássica"
+        },
+        "lucidDensity": {
+            "comfortable": "Confortável",
+            "compact": "Compacta"
         }
     },
     "tooltips": {
-        "lucidLayout": "Aplica-se aos utilizadores que não fizeram a sua própria escolha no menu Aspeto da barra superior."
+        "lucidColorScheme": "Aplica-se aos utilizadores que não fizeram a sua própria escolha no menu Aspeto da barra superior.",
+        "lucidColorSchemeUserEditable": "Mostra esta escolha no menu Aspeto e nas Preferências de cada utilizador. Desmarcado, o seu valor aplica-se a todos.",
+        "lucidLayout": "Aplica-se aos utilizadores que não fizeram a sua própria escolha no menu Aspeto da barra superior.",
+        "lucidLayoutUserEditable": "Mostra esta escolha no menu Aspeto e nas Preferências de cada utilizador. Desmarcado, o seu valor aplica-se a todos.",
+        "lucidDensity": "Aplica-se aos utilizadores que não fizeram a sua própria escolha no menu Aspeto da barra superior.",
+        "lucidDensityUserEditable": "Mostra esta escolha no menu Aspeto e nas Preferências de cada utilizador. Desmarcado, o seu valor aplica-se a todos."
     }
 }

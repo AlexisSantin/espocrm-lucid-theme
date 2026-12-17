@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "lucidColorScheme": "โหมด",
+        "lucidLayout": "เลย์เอาต์",
+        "lucidDensity": "ความหนาแน่น"
+    },
+    "options": {
+        "lucidColorScheme": {
+            "light": "สว่าง",
+            "dark": "มืด",
+            "system": "ตามระบบ"
+        },
+        "lucidLayout": {
+            "split": "แบ่งสองฝั่ง",
+            "classic": "คลาสสิก"
+        },
+        "lucidDensity": {
+            "comfortable": "สบายตา",
+            "compact": "กะทัดรัด"
+        }
+    }
+}

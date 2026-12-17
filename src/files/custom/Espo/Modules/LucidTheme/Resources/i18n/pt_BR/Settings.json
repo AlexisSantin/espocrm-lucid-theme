@@ -1,14 +1,33 @@
 {
     "fields": {
-        "lucidLayout": "Layout padrão do Lucid"
+        "lucidColorScheme": "Modo",
+        "lucidColorSchemeUserEditable": "Os usuários podem alterar",
+        "lucidLayout": "Layout",
+        "lucidLayoutUserEditable": "Os usuários podem alterar",
+        "lucidDensity": "Densidade",
+        "lucidDensityUserEditable": "Os usuários podem alterar"
     },
     "options": {
+        "lucidColorScheme": {
+            "light": "Claro",
+            "dark": "Escuro",
+            "system": "Sistema"
+        },
         "lucidLayout": {
             "split": "Dividido",
             "classic": "Clássico"
+        },
+        "lucidDensity": {
+            "comfortable": "Confortável",
+            "compact": "Compacta"
         }
     },
     "tooltips": {
-        "lucidLayout": "Aplica-se aos usuários que não fizeram a própria escolha no menu Aparência da barra superior."
+        "lucidColorScheme": "Aplica-se aos usuários que não fizeram a própria escolha no menu Aparência da barra superior.",
+        "lucidColorSchemeUserEditable": "Mostra esta escolha no menu Aparência e nas Preferências de cada usuário. Desmarcado, o seu valor vale para todos.",
+        "lucidLayout": "Aplica-se aos usuários que não fizeram a própria escolha no menu Aparência da barra superior.",
+        "lucidLayoutUserEditable": "Mostra esta escolha no menu Aparência e nas Preferências de cada usuário. Desmarcado, o seu valor vale para todos.",
+        "lucidDensity": "Aplica-se aos usuários que não fizeram a própria escolha no menu Aparência da barra superior.",
+        "lucidDensityUserEditable": "Mostra esta escolha no menu Aparência e nas Preferências de cada usuário. Desmarcado, o seu valor vale para todos."
     }
 }
