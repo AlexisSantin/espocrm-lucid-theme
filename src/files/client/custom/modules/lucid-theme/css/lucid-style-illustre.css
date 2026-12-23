@@ -205,11 +205,6 @@
     --lucid-topbar-bg: var(--lucid-band-gradient);
 }
 
-/* A long name fades into the band, not into the page background */
-:root[data-lucid-style="illustre"] body.lucid-band-page .page-header .header-breadcrumbs.overlapped::after {
-    background: linear-gradient(to right, transparent, var(--lucid-band-bg));
-}
-
 /* No corner mark: the round cards stand on the tinted page */
 :root[data-lucid-style="illustre"] :is(.lucid-layout-classic .lucid-content-card, .lucid-record .lucid-inspector-card, #main > .list-container > .list, #login.panel)::before {
     display: none;
@@ -325,11 +320,6 @@
 :root[data-lucid-style="illustre"] body[data-navbar="top"] #navbar :is(ul.tabs, .navbar-right) > li:is(.active, .open) > a {
     background-color: var(--lucid-signature);
     color: var(--lucid-on-signature);
-}
-
-/* The Write and Reply buttons of the emails keep EspoCRM's white text, too pale on the light blue */
-:root[data-lucid-style="illustre"][data-lucid-scheme="dark"] .btn-danger:is([data-name="composeEmail"], [data-name="reply"]) {
-    color: var(--lucid-on-brand);
 }
 
 /* ===== Dashboard: the drawing, with the date (--lucid-today, src/helpers/appearance.js) ===== */
