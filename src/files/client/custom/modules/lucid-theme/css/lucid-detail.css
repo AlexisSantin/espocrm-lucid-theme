@@ -75,6 +75,19 @@ body.lucid-band-page #main > .page-header .header-breadcrumbs .breadcrumb-separa
     border-color: var(--lucid-band-muted);
 }
 
+/*
+ * A long name fades out on its right. EspoCRM covers it with the page background, which shows as a
+ * pale block on the band: the text itself fades instead, whatever is behind.
+ */
+body.lucid-band-page #main > .page-header .header-breadcrumbs.overlapped::after {
+    display: none;
+}
+
+body.lucid-band-page #main > .page-header .header-breadcrumbs.overlapped {
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 5rem);
+    mask-image: linear-gradient(to left, transparent, #000 5rem);
+}
+
 /* Buttons on the band: default buttons stay white, as everywhere else */
 body.lucid-band-page #main > .page-header .btn-text,
 .lucid-band .btn-text {

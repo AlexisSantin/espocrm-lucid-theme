@@ -103,6 +103,12 @@
     --btn-danger-active-border: var(--btn-primary-active-border);
 }
 
+/* Their text too: EspoCRM's white is too pale on the light brand colours (dark palettes, Brut) */
+.btn-danger:is([data-name="composeEmail"], [data-name="reply"]),
+.btn-danger:is([data-name="composeEmail"], [data-name="reply"]):is(:hover, :focus, :active) {
+    color: var(--btn-primary-color);
+}
+
 /* Groups: detached buttons, 6px apart */
 .btn-group > .btn,
 .btn-group > .btn:first-child:not(:last-child),
