@@ -2,7 +2,8 @@
     "themes": {
         "Lucid": "Lucid",
         "LucidMonochrome": "Lucid Monochrome",
-        "LucidBrut": "Lucid Brut"
+        "LucidBrut": "Lucid Brut",
+        "LucidIllustre": "Lucid Illustré"
     },
     "labels": {
         "lucidShowEmptyOne": "Показване на празното поле",

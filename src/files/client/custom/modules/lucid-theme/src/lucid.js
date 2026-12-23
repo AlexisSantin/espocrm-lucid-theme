@@ -35,7 +35,7 @@ export const ACTIVITY_PANELS = ['stream'];
 export const LAYOUTS = ['split', 'classic'];
 
 /**
- * Whether the theme in use is a Lucid theme (Lucid, Lucid Monochrome, Lucid Brut): those declare
+ * Whether the theme in use is a Lucid theme (Lucid, Lucid Monochrome, Lucid Brut, Lucid Illustré): those declare
  * their style in the `lucidStyle` theme parameter.
  *
  * @param {import('view').default} view
@@ -46,7 +46,7 @@ export function isLucidTheme(view) {
 }
 
 /**
- * The style of the theme in use (`lucid`, `monochrome`, `brut`), or null under another theme.
+ * The style of the theme in use (`lucid`, `monochrome`, `brut`, `illustre`), or null under another theme.
  *
  * @param {import('view').default} view
  * @return {string|null}

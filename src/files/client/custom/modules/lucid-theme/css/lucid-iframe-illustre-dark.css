@@ -1,0 +1,20 @@
+/**
+ * Lucid theme: iframe stylesheet for the Illustré style in the dark palette. E-mails that bring
+ * their own colours keep the light one (lucid-iframe-illustre.css).
+ */
+@import "lucid-iframe-illustre.css?v=0.26.0";
+
+:root {
+    color-scheme: dark;
+    --panel-bg: #132435;
+    --text-color: #eaf1f8;
+    --text-link-color: #7fbdfb;
+    --text-link-hover-color: #9cccfe;
+    --default-border-color: #2d4257;
+    --blockquote-border-color: #ffd23f;
+    --code-bg: #091725;
+    --code-border-color: #2d4257;
+    --code-color: #b3c7da;
+    --scroll-bg: transparent;
+    --scroll-thumb-bg: #324a62;
+}

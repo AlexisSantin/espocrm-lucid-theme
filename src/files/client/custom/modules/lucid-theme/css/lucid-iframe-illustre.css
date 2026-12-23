@@ -1,0 +1,14 @@
+/**
+ * Lucid theme: iframe stylesheet for the Illustré style (e-mail bodies and rich text in a frame).
+ * EspoCRM picks it while the style is on (src/helpers/appearance.js).
+ */
+@import "lucid-iframe.css?v=0.26.0";
+
+:root {
+    --lucid-font: "Lucid Outfit", "Lucid Inter", -apple-system, "Segoe UI", sans-serif;
+    --text-color: #07375c;
+    --text-link-color: #0663a8;
+    --text-link-hover-color: #04528c;
+    --default-border-color: #d5e1ee;
+    --blockquote-border-color: #7fd6e8;
+}

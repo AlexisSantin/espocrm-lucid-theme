@@ -38,6 +38,29 @@ export function applyAppearance(choice) {
 }
 
 /**
+ * Today's date in the user's language and time zone ("Mercredi 23 décembre"), as a CSS string in
+ * --lucid-today: the Illustré style shows it on the drawing of the dashboard, a page without any
+ * setup handler. Without it the drawing simply has no text.
+ *
+ * @param {string} language EspoCRM's language code, `fr_FR` for instance.
+ * @param {string} [timeZone]
+ */
+export function setToday(language, timeZone) {
+    const options = {weekday: 'long', day: 'numeric', month: 'long'};
+
+    try {
+        const locale = language.replace('_', '-');
+        const date = new Intl.DateTimeFormat(locale, {...options, timeZone}).format(new Date());
+        const title = date.charAt(0).toLocaleUpperCase(locale) + date.slice(1);
+
+        document.documentElement.style.setProperty('--lucid-today', JSON.stringify(title));
+    } catch (e) {
+        // A language or time zone the browser doesn't know: no date rather than a wrong one.
+        document.documentElement.style.removeProperty('--lucid-today');
+    }
+}
+
+/**
  * @return {boolean}
  */
 export function isDarkScheme() {
