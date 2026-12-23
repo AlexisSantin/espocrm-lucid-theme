@@ -1,0 +1,506 @@
+/**
+ * Illustré style: a solid blue side menu, one colour per page, a seaside drawing at the top of the
+ * dashboard, round shapes without shadows, and the Outfit typeface. It applies when
+ * js/appearance.js sets data-lucid-style="illustre" on the root element.
+ *
+ * The light block does not apply in the dark palette: the dark block then sets every value on top
+ * of css/lucid-dark.css. The colours of the pages (--lucid-tint-*) and the drawing are decoration:
+ * they never tell a state. Text contrast is at least 4.5:1.
+ */
+:root[data-lucid-style="illustre"] {
+    --lucid-font: "Lucid Outfit", "Lucid Inter", -apple-system, "Segoe UI", sans-serif;
+    --lucid-tracking-tight: -0.01em;
+    --lucid-radius-sm: 8px;
+    --lucid-radius: 12px;
+    --lucid-radius-md: 14px;
+    --lucid-radius-lg: 18px;
+    --lucid-radius-xl: 24px;
+
+    /* The palette: blue, sun, coral and lagoon, each with the text readable on it */
+    --lucid-tint-1: #0a78c2;
+    --lucid-on-tint-1: #ffffff;
+    --lucid-tint-2: #ffd23f;
+    --lucid-on-tint-2: #07375c;
+    --lucid-tint-3: #ff6b57;
+    --lucid-on-tint-3: #07375c;
+    --lucid-tint-4: #0fa3a3;
+    --lucid-on-tint-4: #07375c;
+
+    --lucid-signature: #ffd23f;
+    --lucid-on-signature: #07375c;
+
+    /* Flat: borders and colours separate the blocks; only what floats has a shadow */
+    --lucid-shadow-xs: 0 0 transparent;
+    --lucid-shadow-sm: 0 0 transparent;
+    --lucid-shadow-primary: 0 0 transparent;
+    --lucid-shadow-primary-hover: 0 0 transparent;
+    --lucid-band-glow: linear-gradient(transparent, transparent);
+    --lucid-sidebar-glow: linear-gradient(transparent, transparent);
+
+    --lucid-band-avatar-bg: #ff6b57;
+    --lucid-band-avatar-text: #07375c;
+
+    --lucid-sidebar-active: #ffd23f;
+    --lucid-sidebar-strong: #ffffff;
+    --lucid-sidebar-focus: #ffffff;
+    --lucid-sidebar-scroll: rgba(255, 255, 255, 0.35);
+    --lucid-sidebar-logo-filter: brightness(0) invert(1);
+    --lucid-sidebar-logo-opacity: 1;
+
+    --modal-backdrop-bg: rgba(7, 35, 58, 0.45);
+    --navbar-inverse-toggle-hover-bg: var(--lucid-sidebar-hover);
+}
+
+:root[data-lucid-style="illustre"]:not([data-lucid-scheme="dark"]) {
+    --lucid-n-25: #f8fbfe;
+    --lucid-n-50: #f4f8fd;
+    --lucid-n-100: #e8f1fa;
+    --lucid-n-150: #d5e1ee;
+    --lucid-n-200: #c9d8e8;
+    --lucid-n-300: #a9bfd5;
+    --lucid-n-400: #69839d;
+    --lucid-n-500: #475d73;
+    --lucid-n-600: #38536d;
+    --lucid-n-700: #1f4668;
+    --lucid-n-800: #123f63;
+    --lucid-n-900: #07375c;
+
+    --lucid-canvas: #eef9fc;
+    --lucid-border-input: #69839d;
+    --lucid-text-faint: #4f667d;
+    --lucid-sky: #7fd6e8;
+    --lucid-on-sky: #07375c;
+
+    --lucid-brand: #0663a8;
+    --lucid-brand-hover: #04528c;
+    --lucid-brand-active: #034577;
+    --lucid-brand-subtle: #dcebfa;
+    --lucid-brand-border: #b7d2ee;
+    --lucid-brand-subtle-hover: #cde2f7;
+    --lucid-brand-ring: #3b84c8;
+    --lucid-selection: rgba(127, 214, 232, 0.5);
+    --lucid-link: #0663a8;
+    --lucid-link-hover: #04528c;
+    --lucid-focus-halo: 0 0 0 3px #d1e2f3;
+
+    --lucid-success: #2f6b4f;
+    --lucid-success-bg: #e3efe5;
+    --lucid-success-border: #c3dbc9;
+    --lucid-success-solid: #2f7d58;
+    --lucid-warning: #8f5410;
+    --lucid-warning-bg: #fdf1d9;
+    --lucid-warning-border: #ead2a4;
+    --lucid-warning-solid: #a35f12;
+    --lucid-danger: #b0352c;
+    --lucid-danger-bg: #fdeceb;
+    --lucid-danger-border: #edc2bc;
+    --lucid-danger-solid: #c23c32;
+    --lucid-info: #7b4683;
+    --lucid-info-bg: #f5eaf5;
+    --lucid-info-border: #dcc2df;
+
+    --lucid-shadow-md: 0 12px 32px rgba(21, 51, 58, 0.12), 0 2px 6px rgba(21, 51, 58, 0.06);
+    --lucid-shadow-lg: 0 24px 70px rgba(11, 40, 47, 0.22);
+
+    --lucid-band-bg: #c9eef5;
+    --lucid-band-text: #07375c;
+    --lucid-band-muted: #2f506b;
+    --lucid-band-line: rgba(7, 55, 92, 0.2);
+    --lucid-band-line-strong: rgba(7, 55, 92, 0.4);
+    --lucid-band-gradient: linear-gradient(#c9eef5, #c9eef5);
+    --lucid-band-divider: transparent;
+    --lucid-band-fill-1: rgba(255, 255, 255, 0.5);
+    --lucid-band-fill-2: rgba(255, 255, 255, 0.65);
+    --lucid-band-fill-3: #ffffff;
+    --lucid-band-fill-4: #ffffff;
+    --lucid-topbar-bg: #eef9fc;
+
+    --lucid-table-head-bg: #e8f1fa;
+    --lucid-table-head-line: #d5e1ee;
+    --lucid-table-head-hover: #cdeff6;
+    --lucid-table-row-hover: #f0f8fd;
+
+    --lucid-sidebar-bg: #0663a8;
+    --lucid-sidebar-line: transparent;
+    --lucid-sidebar-text: #ffffff;
+    --lucid-sidebar-muted: #e5f0fc;
+    --lucid-sidebar-hover: #04528c;
+
+    --navbar-bg: #eef9fc;
+    --input-border-focus-rgba: #d1e2f3;
+    --brand-primary-lighten-10: #3b84c8;
+    --brand-primary-lighten-30: #72aae1;
+    --brand-primary-lighten-50: #b7d2ee;
+    --brand-info-10: #653a6c;
+}
+
+:root[data-lucid-style="illustre"][data-lucid-scheme="dark"] {
+    --lucid-n-0: #132435;
+    --lucid-n-25: #0f1e2e;
+    --lucid-n-50: #091725;
+    --lucid-n-100: #21364a;
+    --lucid-n-150: #2d4257;
+    --lucid-n-200: #324a62;
+    --lucid-n-300: #46607a;
+    --lucid-n-400: #647d97;
+    --lucid-n-500: #9eb4ca;
+    --lucid-n-600: #b3c7da;
+    --lucid-n-700: #c8d7e6;
+    --lucid-n-800: #dae5f0;
+    --lucid-n-900: #eaf1f8;
+
+    --lucid-canvas: #091725;
+    --lucid-surface: #132435;
+    --lucid-surface-sunken: #192c3e;
+    --lucid-border-input: #647d97;
+    --lucid-text-faint: #9eb4ca;
+    --lucid-sky: #163f65;
+    --lucid-on-sky: #ffffff;
+
+    --lucid-brand: #7fbdfb;
+    --lucid-brand-hover: #9cccfe;
+    --lucid-brand-active: #6aaef0;
+    --lucid-brand-subtle: #1f3850;
+    --lucid-brand-border: #2f4c69;
+    --lucid-brand-subtle-hover: #27445f;
+    --lucid-brand-ring: #7fbdfb;
+    --lucid-on-brand: #0b141c;
+    --lucid-selection: rgba(127, 189, 251, 0.35);
+    --lucid-link: #7fbdfb;
+    --lucid-link-hover: #9cccfe;
+    --lucid-focus-halo: 0 0 0 3px rgba(127, 189, 251, 0.3);
+
+    --lucid-band-bg: #12304d;
+    --lucid-band-text: #ffffff;
+    --lucid-band-muted: #c8d7e6;
+    --lucid-band-gradient: linear-gradient(#12304d, #12304d);
+    --lucid-band-divider: transparent;
+    --lucid-topbar-bg: #091725;
+
+    --lucid-table-head-bg: #192c3e;
+    --lucid-table-head-line: #2d4257;
+    --lucid-table-head-hover: #163f65;
+    --lucid-table-row-hover: #182b3e;
+
+    --lucid-sidebar-bg: #030f1d;
+    --lucid-sidebar-line: #162839;
+    --lucid-sidebar-text: #ffffff;
+    --lucid-sidebar-muted: #b3c7da;
+    --lucid-sidebar-hover: #0b1c2c;
+
+    --brand-primary-lighten-10: #9cccfe;
+    --brand-primary-lighten-30: #2f4c69;
+    --brand-primary-lighten-50: #1f3850;
+    --navbar-bg: #091725;
+    --input-bg: #0f1e2e;
+    --input-bg-disabled: #192c3e;
+    --input-border-focus-rgba: rgba(127, 189, 251, 0.3);
+    --btn-default-bg: #192c3e;
+    --tooltip-color: #0b141c;
+    --gray-light-40: #0f1e2e;
+}
+
+/* On a record the top bar runs into the band */
+:root[data-lucid-style="illustre"] body.lucid-band-page {
+    --lucid-topbar-bg: var(--lucid-band-gradient);
+}
+
+/* A long name fades into the band, not into the page background */
+:root[data-lucid-style="illustre"] body.lucid-band-page .page-header .header-breadcrumbs.overlapped::after {
+    background: linear-gradient(to right, transparent, var(--lucid-band-bg));
+}
+
+/* No corner mark: the round cards stand on the tinted page */
+:root[data-lucid-style="illustre"] :is(.lucid-layout-classic .lucid-content-card, .lucid-record .lucid-inspector-card, #main > .list-container > .list, #login.panel)::before {
+    display: none;
+}
+
+/* ===== Side menu: a tile per page, in four colours following the order of the menu ===== */
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li:is(.tab, .more) > a {
+    font-weight: 600;
+}
+
+:root[data-lucid-style="illustre"] #navbar ul.tabs > :nth-child(4n + 1 of .tab:not(.tab-divider)) {
+    --lucid-page: var(--lucid-tint-1);
+    --lucid-on-page: var(--lucid-on-tint-1);
+}
+
+:root[data-lucid-style="illustre"] #navbar ul.tabs > :nth-child(4n + 2 of .tab:not(.tab-divider)) {
+    --lucid-page: var(--lucid-tint-2);
+    --lucid-on-page: var(--lucid-on-tint-2);
+}
+
+:root[data-lucid-style="illustre"] #navbar ul.tabs > :nth-child(4n + 3 of .tab:not(.tab-divider)) {
+    --lucid-page: var(--lucid-tint-3);
+    --lucid-on-page: var(--lucid-on-tint-3);
+}
+
+:root[data-lucid-style="illustre"] #navbar ul.tabs > :nth-child(4n + 4 of .tab:not(.tab-divider)) {
+    --lucid-page: var(--lucid-tint-4);
+    --lucid-on-page: var(--lucid-on-tint-4);
+}
+
+/* Important: EspoCRM sets the entity colour on the icon and on the link itself */
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li.tab > a {
+    border-color: transparent !important;
+}
+
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li.tab > a .short-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    margin-left: -6px;
+    transform: translateY(-50%);
+    border-radius: 10px;
+    background: var(--lucid-page);
+    color: var(--lucid-on-page) !important;
+}
+
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li.tab > a .short-label > * {
+    color: inherit;
+}
+
+/* Icons-only menu: the tile in the middle of the link (a phone always shows the names) */
+@media (min-width: 768px) {
+    :root[data-lucid-style="illustre"] body[data-navbar="side"].minimized #navbar ul.tabs > li.tab > a .short-label {
+        left: 50%;
+        margin-left: 0;
+        transform: translate(-50%, -50%);
+    }
+}
+
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li.tab > a > .full-label {
+    position: relative;
+    top: 1px;
+}
+
+/* An open submenu: yellow too, with dark text */
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li.open > a,
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li.open > a .more-icon {
+    color: var(--lucid-on-signature);
+}
+
+:root[data-lucid-style="illustre"] .list-group-side > .list-group-item.selected,
+:root[data-lucid-style="illustre"] .list-group-side > .list-group-item.selected :is(a, .fas, .far) {
+    color: var(--lucid-on-signature);
+}
+
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li.tab.active > a,
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li.tab.active > a:hover {
+    color: var(--lucid-on-signature);
+}
+
+/* The current page is yellow: a ring keeps its tile visible, even a yellow one */
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li.tab.active > a .short-label {
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+:root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar ul.tabs > li.tab.active > a::before {
+    display: none;
+}
+
+/* ===== Menu at the top of the page: the same blue bar, on every page ===== */
+:root[data-lucid-style="illustre"] body[data-navbar="top"] #navbar .navbar {
+    background: var(--lucid-sidebar-bg);
+    border-bottom-color: var(--lucid-sidebar-line);
+}
+
+:root[data-lucid-style="illustre"] body[data-navbar="top"] #navbar .navbar-brand img[src*="img/logo-light.svg"] {
+    filter: var(--lucid-sidebar-logo-filter);
+}
+
+:root[data-lucid-style="illustre"] body[data-navbar="top"] #navbar :is(ul.tabs, .navbar-right) > li:not(.active, .open) > a,
+:root[data-lucid-style="illustre"] body[data-navbar="top"] #navbar .navbar-right .global-search-container a.global-search-button {
+    color: var(--lucid-sidebar-text);
+}
+
+/* Important: EspoCRM sets the entity colour on the icon and on the link itself */
+:root[data-lucid-style="illustre"] body[data-navbar="top"] #navbar ul.tabs > li > a .short-label {
+    color: inherit !important;
+}
+
+:root[data-lucid-style="illustre"] body[data-navbar="top"] #navbar :is(ul.tabs, .navbar-right) > li:is(.active, .open) > a {
+    background-color: var(--lucid-signature);
+    color: var(--lucid-on-signature);
+}
+
+/* The Write and Reply buttons of the emails keep EspoCRM's white text, too pale on the light blue */
+:root[data-lucid-style="illustre"][data-lucid-scheme="dark"] .btn-danger:is([data-name="composeEmail"], [data-name="reply"]) {
+    color: var(--lucid-on-brand);
+}
+
+/* ===== Dashboard: the drawing, with the date (--lucid-today, src/helpers/appearance.js) ===== */
+:root[data-lucid-style="illustre"] .dashboard-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--8px);
+    min-height: 148px;
+    margin-top: var(--8px);
+    padding: var(--20px) var(--24px);
+    border-radius: var(--lucid-radius-lg);
+    background: url("../img/illustre-sea.svg") right bottom / auto 100% no-repeat var(--lucid-sky);
+    color: var(--lucid-on-sky);
+}
+
+:root[data-lucid-style="illustre"] .dashboard-header::before {
+    content: var(--lucid-today, "");
+    max-width: 50%;
+    font-family: var(--lucid-font-display);
+    font-size: var(--26px);
+    font-weight: 600;
+    letter-spacing: var(--lucid-tracking-tight);
+    line-height: 1.2;
+}
+
+:root[data-lucid-style="illustre"] .dashboard-header > .row {
+    display: contents;
+}
+
+:root[data-lucid-style="illustre"] .dashboard-header > .row > div {
+    position: static;
+    float: none;
+    width: auto;
+    padding: 0;
+}
+
+:root[data-lucid-style="illustre"] .dashboard-header > .row > div:not(:has(*)),
+:root[data-lucid-style="illustre"] .dashboard-header > .row::before,
+:root[data-lucid-style="illustre"] .dashboard-header > .row::after {
+    display: none;
+}
+
+:root[data-lucid-style="illustre"] .dashboard-header h3 {
+    margin: 0;
+    color: inherit;
+}
+
+:root[data-lucid-style="illustre"] .dashboard-header .dashboard-buttons {
+    position: absolute;
+    top: var(--8px);
+    right: var(--8px);
+    float: none !important;
+}
+
+:root[data-lucid-style="illustre"] .dashboard-header .dashboard-buttons > .btn {
+    width: 30px;
+    height: 30px;
+    min-height: 0;
+    padding: 0;
+    line-height: 1;
+    background: var(--lucid-surface);
+    color: var(--lucid-text);
+}
+
+:root[data-lucid-style="illustre"] .dashboard-header .dashboard-tabs {
+    float: none !important;
+}
+
+/* ===== Lists: the corner cells follow the round card, whose background shows behind the table ===== */
+:root[data-lucid-style="illustre"] #main > .list-container > .list > table {
+    background: transparent;
+}
+
+:root[data-lucid-style="illustre"] #main > .list-container > .list > table > thead > tr:first-child > th:first-child {
+    border-top-left-radius: calc(var(--lucid-radius-lg) - 1px);
+}
+
+:root[data-lucid-style="illustre"] #main > .list-container > .list > table > thead > tr:first-child > th:last-child {
+    border-top-right-radius: calc(var(--lucid-radius-lg) - 1px);
+}
+
+:root[data-lucid-style="illustre"] #main > .list-container > .list > table:last-child > tbody > tr:last-child > td:first-child {
+    border-bottom-left-radius: calc(var(--lucid-radius-lg) - 1px);
+}
+
+:root[data-lucid-style="illustre"] #main > .list-container > .list > table:last-child > tbody > tr:last-child > td:last-child {
+    border-bottom-right-radius: calc(var(--lucid-radius-lg) - 1px);
+}
+
+/* ===== Tabs: the open one in yellow, like the current page of the menu ===== */
+:root[data-lucid-style="illustre"] .lucid-tabbar {
+    align-items: center;
+    gap: var(--4px);
+}
+
+:root[data-lucid-style="illustre"] .lucid-tab {
+    margin: var(--8px) 0;
+    padding: var(--7px) var(--12px);
+    border-bottom: 0;
+    border-radius: var(--lucid-radius);
+}
+
+:root[data-lucid-style="illustre"] .lucid-tab:hover {
+    background: var(--lucid-hover);
+}
+
+:root[data-lucid-style="illustre"] .lucid-tab[aria-pressed="true"],
+:root[data-lucid-style="illustre"] .btn-group > .btn-text.active {
+    background: var(--lucid-signature);
+    color: var(--lucid-on-signature);
+}
+
+:root[data-lucid-style="illustre"] .btn-group > .btn-text.active {
+    border-radius: var(--lucid-radius);
+}
+
+:root[data-lucid-style="illustre"] .btn-group > .btn-text.active :is(.fas, .far) {
+    color: inherit;
+}
+
+:root[data-lucid-style="illustre"] .btn-group > .btn-text.active::after {
+    display: none;
+}
+
+/* The tabs of a form stand just above their card */
+:root[data-lucid-style="illustre"] .record .tabs > .btn-text.active {
+    height: var(--32px);
+    margin-bottom: var(--6px);
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* ===== Login ===== */
+:root[data-lucid-style="illustre"] body:has(#login) {
+    background: url("../img/illustre-sea.svg") right bottom / min(960px, 100%) auto no-repeat fixed var(--lucid-sky);
+}
+
+:root[data-lucid-style="illustre"] #login.panel {
+    border-color: transparent;
+    box-shadow: var(--lucid-shadow-md);
+}
+
+@media (max-width: 767px) {
+    :root[data-lucid-style="illustre"] .dashboard-header {
+        min-height: 0;
+        padding: 112px var(--16px) var(--14px);
+        background-position: right top;
+        background-size: auto 104px;
+    }
+
+    :root[data-lucid-style="illustre"] .dashboard-header::before {
+        max-width: none;
+        font-size: var(--22px);
+    }
+
+    /* Next to the date: at the top it would cover the sun */
+    :root[data-lucid-style="illustre"] .dashboard-header .dashboard-buttons {
+        top: auto;
+        bottom: var(--14px);
+    }
+
+    /* The top bar buttons fold into the blue menu */
+    :root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar .navbar-right {
+        background: var(--lucid-sidebar-bg);
+        border-bottom-color: transparent;
+    }
+
+    :root[data-lucid-style="illustre"] body[data-navbar="side"] #navbar .navbar-right .global-search-container a.global-search-button {
+        color: var(--lucid-sidebar-text);
+    }
+}

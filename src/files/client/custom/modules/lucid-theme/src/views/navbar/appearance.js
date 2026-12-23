@@ -21,7 +21,7 @@
 
 import View from 'view';
 import {getStyle, isLucidTheme, LAYOUTS} from 'lucid-theme:lucid';
-import {applyAppearance, installThemeParams} from 'lucid-theme:helpers/appearance';
+import {applyAppearance, installThemeParams, setToday} from 'lucid-theme:helpers/appearance';
 import {
     DENSITY,
     LAYOUT,
@@ -33,7 +33,7 @@ import {
 } from 'lucid-theme:helpers/options';
 
 /** Order of the Lucid themes in the menu, by style; a theme with another style comes last. */
-const STYLE_ORDER = ['lucid', 'monochrome', 'brut'];
+const STYLE_ORDER = ['lucid', 'monochrome', 'brut', 'illustre'];
 
 const MODES = [
     {value: 'light', icon: 'fas fa-sun', label: 'lucidSchemeLight'},
@@ -69,8 +69,8 @@ const PREFERENCES = {
 
 /**
  * Appearance button of the top bar, under a Lucid theme:
- * - Theme: Lucid, Lucid Monochrome or Lucid Brut, EspoCRM's own theme preference. Shown only when
- *   users may choose their theme; the administrator's theme is marked as the default;
+ * - Theme: Lucid, Lucid Monochrome, Lucid Brut or Lucid Illustré, EspoCRM's own theme preference.
+ *   Shown only when users may choose their theme; the administrator's theme is marked as the default;
  * - Mode: Light, Dark, or System, which follows the operating system;
  * - Layout of the record view: Split or Classic;
  * - Density: Comfortable or Compact.
@@ -181,6 +181,10 @@ export default class LucidAppearanceNavbarView extends View {
 
         installThemeParams(this.getThemeManager(), () => isLucidTheme(this));
 
+        // Again on each page change: a tab left open overnight shows the new day.
+        this.showToday();
+        this.listenTo(this.getRouter(), 'routed', () => this.showToday());
+
         this.enabled = this.canChooseTheme() || Object.keys(PREFERENCES).some(name => this.isEditable(name));
 
         // Saved from the Preferences page: applies at once, as from this menu.
@@ -276,6 +280,16 @@ export default class LucidAppearanceNavbarView extends View {
             mode: this.getChoice('mode'),
             density: this.getChoice('density'),
         });
+    }
+
+    /**
+     * @private
+     */
+    showToday() {
+        setToday(
+            this.getLanguage().name || this.getConfig().get('language') || 'en_US',
+            this.getPreferences().get('timeZone') || this.getConfig().get('timeZone') || undefined
+        );
     }
 
     /**

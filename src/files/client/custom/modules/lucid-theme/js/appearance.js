@@ -20,8 +20,8 @@
  ************************************************************************/
 
 /**
- * Appearance of the Lucid themes: style (Lucid, Monochrome, Brut: one per theme), palette (light,
- * dark, or the one of the operating system) and density (comfortable, compact).
+ * Appearance of the Lucid themes: style (Lucid, Monochrome, Brut, Illustré: one per theme), palette
+ * (light, dark, or the one of the operating system) and density (comfortable, compact).
  *
  * A plain script, loaded before the stylesheet, so that a page opens directly in the right style
  * and palette instead of flashing the default ones. It sets on the root element:

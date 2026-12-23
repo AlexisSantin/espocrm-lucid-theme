@@ -29,15 +29,19 @@ A click on a title of the side menu folds its group; the page you are on stays v
 
 The button next to the notifications switches the palette at once; System follows the operating system.
 
-## Three themes
+## Four themes
 
-The extension adds three themes to EspoCRM's theme list. They share the same design and features;
+The extension adds four themes to EspoCRM's theme list. They share the same design and features;
 the colours, typefaces and shapes change.
 
 - **Lucid**: deep indigo actions, cyan accent, the Lexend typeface.
 - **Lucid Monochrome**: white and near-black, black actions, tables in a full grid, the Inter
   typeface.
 - **Lucid Brut**: thick outlines, hard shadows, yellow and pink, the Space Grotesk typeface.
+- **Lucid Illustré**: a solid blue side menu with one colour per page, round shapes, a seaside drawing
+  with the date at the top of the dashboard, the Outfit typeface.
+
+![Dashboard in Lucid Illustré: blue menu, coloured tiles and the seaside drawing](docs/screenshots/illustre-dashboard.png)
 
 Each one has its light and dark palette. The administrator picks the theme in **Administration >
 User Interface**, each user in **Preferences** or from the Appearance menu of the top bar, unless
@@ -102,7 +106,7 @@ All data in the screenshots is fictitious.
   Colours are CSS tokens (`--lucid-band-*`, `--lucid-sidebar-*`, `--lucid-table-*`), easy to retune.
 - **Appearance menu.** A button in the top bar (next to the notifications; in the menu on a phone),
   each choice saved in the user's preferences and applied at once, without reloading the page:
-  - **Theme:** Lucid, Lucid Monochrome or Lucid Brut (see above), EspoCRM's own theme preference.
+  - **Theme:** Lucid, Lucid Monochrome, Lucid Brut or Lucid Illustré (see above), EspoCRM's own theme preference.
     Shown when users may choose their theme; the administrator's theme is marked as the default.
   - **Mode:** Light, Dark, or System, which follows the operating system, even when it switches at
     nightfall. Each theme has its dark palette; Lucid's tints its surfaces towards the indigo.
@@ -167,7 +171,7 @@ Requires EspoCRM 10.0 or later and PHP 8.3+ (tested on 10.0.3, 10.0.11, 10.1.0 a
 1. Download `lucid-theme-<version>.zip` from the
    [latest release](https://github.com/AlexisSantin/espocrm-lucid-theme/releases/latest).
 2. In EspoCRM: **Administration > Extensions > Upload**, choose the ZIP, then **Install**.
-3. Select **Lucid**, **Lucid Monochrome** or **Lucid Brut** in **Administration > User Interface >
+3. Select **Lucid**, **Lucid Monochrome**, **Lucid Brut** or **Lucid Illustré** in **Administration > User Interface >
    Theme** (default for everyone, also used on the login page) or per user in **Preferences**.
 4. In **Administration > Lucid**, choose the mode, the record layout and the density of everyone,
    and which of them users can change. Each user can then pick another theme, and the choices you
@@ -210,7 +214,7 @@ npm run extension     # build build/lucid-theme-<version>.zip
   version, for instance), the record keeps the EspoCRM layout. Apart from the top bar button, an
   EspoCRM view, the module imports no EspoCRM client module, and it never uses admin-only
   translation scopes (they are not sent to regular users).
-- Themes: the three themes share one stylesheet and differ by their style. Each theme declares it
+- Themes: the four themes share one stylesheet and differ by their style. Each theme declares it
   in its `lucidStyle` parameter (`isLucidTheme` and `getStyle` in `src/lucid.js`) and has its own
   entry stylesheet, `css/lucid.css` or `css/lucid-<style>.css`, which imports `lucid.css` and sets
   `--theme-name` (EspoCRM checks it to know the user's theme is applied).
@@ -241,7 +245,7 @@ npm run extension     # build build/lucid-theme-<version>.zip
 
 ```
 src/files/custom/Espo/Modules/LucidTheme/Resources/
-    metadata/themes/Lucid*.json         the three themes: style, parameters, chart and calendar colours,
+    metadata/themes/Lucid*.json         the four themes: style, parameters, chart and calendar colours,
                                         and their values in the dark palette (lucidDark)
     metadata/app/client.json            js/appearance.js, lib/init.js (bundle loader in production)
     metadata/app/clientNavbar.json      top bar button (theme, mode, layout, density)
@@ -254,7 +258,7 @@ src/files/custom/Espo/Modules/LucidTheme/Resources/
     i18n/en_US, i18n/fr_FR              the theme's own labels
 src/files/client/custom/modules/lucid-theme/
     css/lucid.css                       entry point (imports the stock light theme, then the layers)
-    css/lucid-monochrome.css, -brut.css entry points of Lucid Monochrome and Lucid Brut
+    css/lucid-monochrome.css, -brut.css, -illustre.css  entry points of the other themes
     css/lucid-tokens.css                colours, radii, shadows, band and sidebar tokens
     css/lucid-espo-vars.css             EspoCRM variables mapped to the tokens
     css/lucid-*.css                     base, shell, controls, data, record, detail, overlays, login
@@ -262,6 +266,8 @@ src/files/client/custom/modules/lucid-theme/
     css/lucid-density.css               compact density
     css/lucid-style-monochrome.css      Monochrome style, light and dark
     css/lucid-style-brut.css            Brut style, light and dark
+    css/lucid-style-illustre.css        Illustré style, light and dark
+    img/illustre-sea.svg                its drawing (dashboard and login page)
     css/lucid-iframe-*.css              e-mail bodies per style and palette
     res/templates/record/detail*.tpl    record view templates
     src/handlers/record-detail.js       applies the record view
@@ -278,7 +284,7 @@ src/files/client/custom/modules/lucid-theme/
     src/views/navbar/appearance.js      top bar button: theme, mode, layout, density
     src/helpers/appearance.js           EspoCRM's theme parameters in the dark palette
     src/mixins/detail-bottom.js         right column: tabs, quick actions, counts
-    fonts/                              Lexend, Inter, Space Grotesk (OFL)
+    fonts/                              Lexend, Inter, Space Grotesk, Outfit (OFL)
 src/scripts/AfterInstall.php            upgrades: Lucid Classic, then the 0.21 styles, to themes
 ```
 
@@ -289,6 +295,6 @@ Copyright (C) 2026 Alexis SANTIN.
 Lucid is free software, released under the [GNU Affero General Public License v3.0 or later](LICENSE),
 the same license as EspoCRM. Versions up to 0.23.0 were published under GPL-3.0-or-later.
 
-The bundled Lexend, Inter and Space Grotesk typefaces are licensed under the
+The bundled Lexend, Inter, Space Grotesk and Outfit typefaces are licensed under the
 SIL Open Font License 1.1 (`fonts/Lexend-OFL.txt`, `fonts/Inter-OFL.txt`,
-`fonts/SpaceGrotesk-OFL.txt`).
+`fonts/SpaceGrotesk-OFL.txt`, `fonts/Outfit-OFL.txt`).

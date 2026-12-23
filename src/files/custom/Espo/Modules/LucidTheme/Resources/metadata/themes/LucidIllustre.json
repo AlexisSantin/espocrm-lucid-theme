@@ -1,0 +1,97 @@
+{
+    "lucidStyle": "illustre",
+    "stylesheet": "client/custom/modules/lucid-theme/css/lucid-illustre.css",
+    "stylesheetIframe": "client/custom/modules/lucid-theme/css/lucid-iframe-illustre.css",
+    "logo": "client/img/logo-light.svg",
+    "params": {
+        "navbar": {
+            "type": "enum",
+            "default": "side",
+            "options": [
+                "side",
+                "top"
+            ]
+        }
+    },
+    "mappedParams": {
+        "navbarHeight": {
+            "param": "navbar",
+            "valueMap": {
+                "side": 48,
+                "top": 43
+            }
+        }
+    },
+    "dashboardCellHeight": 40,
+    "dashboardCellMargin": 16,
+    "navbarHeight": 43,
+    "modalFooterAtTheTop": true,
+    "modalFullHeight": true,
+    "fontSize": 14,
+    "textColor": "#07375c",
+    "hoverColor": "#0663a8",
+    "chartGridColor": "#d5e1ee",
+    "chartTickColor": "#e8f1fa",
+    "chartSuccessColor": "#2f7d58",
+    "chartColorList": [
+        "#0a78c2",
+        "#ffd23f",
+        "#ff6b57",
+        "#0fa3a3",
+        "#7fd6e8",
+        "#07375c",
+        "#a98be0",
+        "#f58bb6",
+        "#69839d"
+    ],
+    "chartColorAlternativeList": [
+        "#0a78c2",
+        "#ffd23f",
+        "#ff6b57",
+        "#0fa3a3",
+        "#7fd6e8"
+    ],
+    "calendarColors": {
+        "": "#69839da0",
+        "bg": "#c9eef5a0",
+        "Call": "#0b7d7d",
+        "Meeting": "#0a78c2",
+        "Task": "#c9432f"
+    },
+    "isDark": false,
+    "lucidDark": {
+        "isDark": true,
+        "stylesheetIframe": "client/custom/modules/lucid-theme/css/lucid-iframe-illustre-dark.css",
+        "stylesheetIframeFallback": "client/custom/modules/lucid-theme/css/lucid-iframe-illustre.css",
+        "textColor": "#eaf1f8",
+        "hoverColor": "#7fbdfb",
+        "chartGridColor": "#2d4257",
+        "chartTickColor": "#21364a",
+        "chartSuccessColor": "#7cc49c",
+        "chartColorList": [
+            "#4d9fe0",
+            "#ffd23f",
+            "#ff6b57",
+            "#2bbdbd",
+            "#7fd6e8",
+            "#eaf1f8",
+            "#bda5f5",
+            "#f58bb6",
+            "#9eb4ca"
+        ],
+        "chartColorAlternativeList": [
+            "#4d9fe0",
+            "#ffd23f",
+            "#ff6b57",
+            "#2bbdbd",
+            "#7fd6e8"
+        ],
+        "calendarColors": {
+            "": "#9eb4caa0",
+            "bg": "#163f65b3",
+            "Call": "#0b7d7d",
+            "Meeting": "#0a6cae",
+            "Task": "#b83d2b"
+        }
+    }
+}
